@@ -1,0 +1,50 @@
+# EspoCRM + MariaDB — lancement : docker compose up -d  puis http://localhost:8080
+services:
+  espocrm-db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - espocrm-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 20s
+      start_period: 10s
+      timeout: 10s
+      retries: 3
+
+  espocrm:
+    image: espocrm/espocrm
+    restart: unless-stopped
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Mysql
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${DB_PASSWORD}
+      ESPOCRM_ADMIN_USERNAME: ${ESPOCRM_ADMIN_USERNAME}
+      ESPOCRM_ADMIN_PASSWORD: ${ESPOCRM_ADMIN_PASSWORD}
+      ESPOCRM_SITE_URL: "http://localhost:8080"
+    volumes:
+      - espocrm:/var/www/html
+    ports:
+      - "8080:80"
+
+  espocrm-daemon:
+    image: espocrm/espocrm
+    restart: unless-stopped
+    depends_on:
+      - espocrm
+    volumes:
+      - espocrm:/var/www/html
+    entrypoint: docker-daemon.sh
+
+volumes:
+  espocrm-db:
+  espocrm:
