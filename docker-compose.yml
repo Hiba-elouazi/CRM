@@ -1,0 +1,71 @@
+# EspoCRM + base MariaDB + démon (cron, webhooks) + API de scoring de l'équipe 12
+# Démarrage :  docker compose up -d   puis suivre le README (étape « Configurer EspoCRM »)
+services:
+  espocrm-db:
+    image: mariadb:11.4
+    container_name: espocrm-db
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password_a_changer
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: espocrm_password_a_changer
+    volumes:
+      - espocrm-db:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  espocrm:
+    image: espocrm/espocrm:latest
+    container_name: espocrm
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Mysql
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: espocrm_password_a_changer
+      ESPOCRM_ADMIN_USERNAME: admin
+      ESPOCRM_ADMIN_PASSWORD: Ensah2026!
+      ESPOCRM_SITE_URL: "http://localhost:8080"
+      ESPOCRM_CONFIG_LANGUAGE: fr_FR
+      ESPOCRM_CONFIG_TIME_ZONE: Africa/Casablanca
+      ESPOCRM_CONFIG_DEFAULT_CURRENCY: MAD
+    volumes:
+      - espocrm:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Exécute les tâches planifiées d'EspoCRM (dont l'envoi des webhooks)
+  espocrm-daemon:
+    image: espocrm/espocrm:latest
+    container_name: espocrm-daemon
+    volumes:
+      - espocrm:/var/www/html
+    entrypoint: docker-daemon.sh
+    depends_on:
+      - espocrm
+    restart: unless-stopped
+
+  scoring-api:
+    build: .
+    container_name: scoring-api
+    environment:
+      ESPO_URL: http://espocrm            # adresse interne du conteneur EspoCRM
+      ESPO_PUBLIC_URL: http://localhost:8080
+    volumes:
+      - ./.env:/app/.env:ro             # contient ESPO_API_KEY (créé par setup_espocrm.py)
+    ports:
+      - "8000:8000"
+    depends_on:
+      - espocrm
+    restart: unless-stopped
+
+volumes:
+  espocrm-db:
+  espocrm:
