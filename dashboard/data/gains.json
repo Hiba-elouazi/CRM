@@ -1,0 +1,68 @@
+[
+ {
+  "pct_leads": 0,
+  "pct_conversions": 0.0,
+  "conv_rate_contacted": null,
+  "decile_conv_rate": null
+ },
+ {
+  "pct_leads": 10,
+  "pct_conversions": 24.0,
+  "conv_rate_contacted": 92.6,
+  "decile_conv_rate": 92.6
+ },
+ {
+  "pct_leads": 20,
+  "pct_conversions": 44.7,
+  "conv_rate_contacted": 86.1,
+  "decile_conv_rate": 79.7
+ },
+ {
+  "pct_leads": 30,
+  "pct_conversions": 63.5,
+  "conv_rate_contacted": 81.5,
+  "decile_conv_rate": 72.3
+ },
+ {
+  "pct_leads": 40,
+  "pct_conversions": 78.4,
+  "conv_rate_contacted": 75.5,
+  "decile_conv_rate": 57.6
+ },
+ {
+  "pct_leads": 50,
+  "pct_conversions": 88.0,
+  "conv_rate_contacted": 67.8,
+  "decile_conv_rate": 36.8
+ },
+ {
+  "pct_leads": 60,
+  "pct_conversions": 93.6,
+  "conv_rate_contacted": 60.1,
+  "decile_conv_rate": 21.6
+ },
+ {
+  "pct_leads": 70,
+  "pct_conversions": 96.9,
+  "conv_rate_contacted": 53.3,
+  "decile_conv_rate": 12.6
+ },
+ {
+  "pct_leads": 80,
+  "pct_conversions": 98.4,
+  "conv_rate_contacted": 47.4,
+  "decile_conv_rate": 6.1
+ },
+ {
+  "pct_leads": 90,
+  "pct_conversions": 99.3,
+  "conv_rate_contacted": 42.5,
+  "decile_conv_rate": 3.5
+ },
+ {
+  "pct_leads": 100,
+  "pct_conversions": 100.0,
+  "conv_rate_contacted": 38.5,
+  "decile_conv_rate": 2.6
+ }
+]

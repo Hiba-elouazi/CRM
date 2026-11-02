@@ -1,0 +1,26 @@
+[
+ {
+  "band": "Chaud",
+  "sla": "Appeler dans l'heure",
+  "n": 657,
+  "share_leads": 28.4,
+  "conv_rate": 81.6,
+  "share_conversions": 60.2
+ },
+ {
+  "band": "Tiède",
+  "sla": "Relance e-mail + appel sous 48 h",
+  "n": 333,
+  "share_leads": 14.4,
+  "conv_rate": 57.4,
+  "share_conversions": 21.5
+ },
+ {
+  "band": "Froid",
+  "sla": "Nurturing automatique (séquence e-mail)",
+  "n": 1320,
+  "share_leads": 57.1,
+  "conv_rate": 12.3,
+  "share_conversions": 18.3
+ }
+]

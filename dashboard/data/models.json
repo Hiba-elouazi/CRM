@@ -1,0 +1,38 @@
+[
+ {
+  "model": "Ordre d'arrivée",
+  "kind": "baseline",
+  "cv_auc": null,
+  "test_auc": 0.5
+ },
+ {
+  "model": "Règle simple",
+  "kind": "baseline",
+  "cv_auc": null,
+  "test_auc": 0.6488
+ },
+ {
+  "model": "Logistique",
+  "kind": "modèle",
+  "cv_auc": 0.8952,
+  "test_auc": 0.8736
+ },
+ {
+  "model": "Random Forest",
+  "kind": "modèle",
+  "cv_auc": 0.9061,
+  "test_auc": 0.8859
+ },
+ {
+  "model": "LightGBM",
+  "kind": "retenu",
+  "cv_auc": 0.9064,
+  "test_auc": 0.8889
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "kind": "fuite",
+  "cv_auc": null,
+  "test_auc": 0.976
+ }
+]
