@@ -64,9 +64,8 @@ md("""## 2. Le piège de la fuite de données (data leakage)
 Certaines colonnes sont remplies par les commerciaux **après** l'appel. Exemple : la colonne `Tags`.""")
 code("conv('Tags', 10)")
 md("""« Closed by Horizzon » = 99 % de conversion, « Ringing » = 3 % : ces valeurs décrivent le résultat de l'appel,
-pas le prospect. Un modèle qui les utilise obtient un score spectaculaire **mais il est inutilisable** : au moment
-où il faut décider qui appeler, ces colonnes sont vides. Beaucoup de travaux publiés sur ce jeu de données
-affichent 93-95 % d'exactitude pour cette raison.
+pas le prospect. Un modèle qui les utilise obtient un score spectaculaire (AUC 0,976, exactitude 93 % dans notre
+test) **mais il est inutilisable** : au moment où il faut décider qui appeler, ces colonnes sont vides.
 
 **Notre choix :** exclure toutes les colonnes post-contact.""")
 code("print('Colonnes exclues :', LEAKY_COLS)\nprint('Variables retenues :', [FR_LABELS[f] for f in FEATURES])\nX.head()")
