@@ -1,14 +1,15 @@
 # EspoCRM + base MariaDB + démon (cron, webhooks) + API de scoring de l'équipe 12
-# Démarrage :  docker compose up -d   puis suivre le README (étape « Configurer EspoCRM »)
+# Démarrage :  cp .env.example .env  (choisir les mots de passe)  puis  docker compose up -d
+# Aucun mot de passe n'est écrit ici : ils sont lus dans .env, qui n'est jamais commité.
 services:
   espocrm-db:
     image: mariadb:11.4
     container_name: espocrm-db
     environment:
-      MARIADB_ROOT_PASSWORD: root_password_a_changer
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?définir DB_ROOT_PASSWORD dans .env}
       MARIADB_DATABASE: espocrm
       MARIADB_USER: espocrm
-      MARIADB_PASSWORD: espocrm_password_a_changer
+      MARIADB_PASSWORD: ${DB_PASSWORD:?définir DB_PASSWORD dans .env}
     volumes:
       - espocrm-db:/var/lib/mysql
     restart: unless-stopped
@@ -25,9 +26,9 @@ services:
       ESPOCRM_DATABASE_PLATFORM: Mysql
       ESPOCRM_DATABASE_HOST: espocrm-db
       ESPOCRM_DATABASE_USER: espocrm
-      ESPOCRM_DATABASE_PASSWORD: espocrm_password_a_changer
-      ESPOCRM_ADMIN_USERNAME: admin
-      ESPOCRM_ADMIN_PASSWORD: Ensah2026!
+      ESPOCRM_DATABASE_PASSWORD: ${DB_PASSWORD:?définir DB_PASSWORD dans .env}
+      ESPOCRM_ADMIN_USERNAME: ${ESPOCRM_ADMIN_USERNAME:-admin}
+      ESPOCRM_ADMIN_PASSWORD: ${ESPOCRM_ADMIN_PASSWORD:?définir ESPOCRM_ADMIN_PASSWORD dans .env}
       ESPOCRM_SITE_URL: "http://localhost:8080"
       ESPOCRM_CONFIG_LANGUAGE: fr_FR
       ESPOCRM_CONFIG_TIME_ZONE: Africa/Casablanca

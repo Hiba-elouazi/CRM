@@ -1,6 +1,8 @@
 """Configure EspoCRM pour le lead scoring (à lancer une fois, avec un compte administrateur).
 
-  python src/setup_espocrm.py --url http://localhost:8080 --user admin --password <mdp>
+  python src/setup_espocrm.py --url http://localhost:8080
+  (identifiants lus dans .env : ESPOCRM_ADMIN_USERNAME / ESPOCRM_ADMIN_PASSWORD,
+   sinon --user / --password, sinon le mot de passe est demandé au clavier)
 
 Étapes (toutes idempotentes) :
   1. crée les champs personnalisés du lead (Score IA, Segment IA, Raisons, Action recommandée...)
@@ -13,12 +15,14 @@
 from __future__ import annotations
 
 import argparse
+import getpass
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crm_mapping import CUSTOM_FIELDS  # noqa: E402
-from espocrm_client import EspoCRM  # noqa: E402
+from espocrm_client import EspoCRM, load_env  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PANEL_LABEL = "Scoring IA"
@@ -122,10 +126,14 @@ def write_env(url: str, key: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:8080")
-    ap.add_argument("--user", default="admin")
-    ap.add_argument("--password", required=True)
+    load_env()
+    ap.add_argument("--user", default=os.getenv("ESPOCRM_ADMIN_USERNAME", "admin"))
+    ap.add_argument("--password", default=os.getenv("ESPOCRM_ADMIN_PASSWORD"),
+                    help="déconseillé (reste dans l'historique du terminal) : préférer .env")
     ap.add_argument("--webhook-url", help="ex. http://scoring-api:8000/webhooks/espocrm/lead")
     a = ap.parse_args()
+    if not a.password:
+        a.password = getpass.getpass(f"Mot de passe EspoCRM de {a.user} : ")
     crm = EspoCRM(a.url, api_key="", user=a.user, password=a.password)
     print(f"Connecté à {a.url} en tant que {crm.me()['userName']}")
     print("1. Champs personnalisés"); ensure_fields(crm)
