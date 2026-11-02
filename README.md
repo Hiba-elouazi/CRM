@@ -100,9 +100,10 @@ docker-compose.yml         EspoCRM + MariaDB + démon + API
 ### Option A — Docker (EspoCRM + API en une commande)
 
 ```bash
-docker compose up -d                       # EspoCRM sur http://localhost:8080 (admin / Ensah2026!)
+cp .env.example .env                       # puis choisir les mots de passe dans .env
+docker compose up -d                       # EspoCRM sur http://localhost:8080
 pip install -r requirements.txt
-python src/setup_espocrm.py --url http://localhost:8080 --password 'Ensah2026!' \
+python src/setup_espocrm.py --url http://localhost:8080 \
        --webhook-url http://scoring-api:8000/webhooks/espocrm/lead
 docker compose restart scoring-api         # recharge la clé API écrite dans .env
 python src/push_leads.py import --limit 300
@@ -114,11 +115,15 @@ Puis ouvrir la démo sur http://localhost:8000 et EspoCRM sur http://localhost:8
 ```bash
 pip install -r requirements.txt
 python src/train.py                                   # ré-entraîne (≈ 1 min) — facultatif, le modèle est fourni
-python src/setup_espocrm.py --url <URL EspoCRM> --password <mdp admin> \
-       --webhook-url http://<machine>:8000/webhooks/espocrm/lead
+python src/setup_espocrm.py --url <URL EspoCRM> \
+       --webhook-url http://<machine>:8000/webhooks/espocrm/lead   # mot de passe admin : .env ou demandé au clavier
 python src/push_leads.py import --limit 300
 uvicorn api.app:app --port 8000
 ```
+
+> **Sécurité** : aucun mot de passe ni clé API n'est dans le dépôt. Ils vivent dans `.env` (ignoré par git) ;
+> la clé API de l'utilisateur `lead-scoring-bot` est créée par `setup_espocrm.py` et n'a que les droits nécessaires
+> (prospects, tâches, notes, sans suppression).
 
 Le notebook se régénère avec `pip install -r requirements-notebook.txt && python notebooks/build_notebook.py`.
 
