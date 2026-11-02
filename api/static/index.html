@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo lead scoring — Équipe 12</title>
+<style>
+  :root{
+    --bg:#f6f5f2; --card:#ffffff; --ink:#151514; --ink2:#52514e; --muted:#8a8984; --line:#e4e2dd;
+    --accent:#1f5fae; --accent-soft:#e7effa; --hot:#d6532a; --warm:#c98500; --cold:#2a78d6;
+    --ok:#1a8a5a; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+  @media (max-width:900px){.wrap{grid-template-columns:1fr}}
+  header.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1f5fae,#3aa0a0);display:grid;place-items:center;color:#fff;font-size:15px}
+  .tag{font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  h1{font-size:28px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+  .lede{color:var(--ink2);margin:0 0 20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;margin:0 0 5px;color:var(--ink)}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .field{margin-bottom:12px}
+  .check{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink2);margin:6px 0}
+  .check input{margin-top:3px}
+  details{border:1px dashed #c9c7c0;border-radius:12px;padding:12px 14px;margin:14px 0;background:#fbfaf8}
+  summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--ink2)}
+  .slider{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;margin-top:10px;font-size:13px}
+  .slider output{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .presets button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer}
+  .presets button:hover{border-color:var(--accent);color:var(--accent)}
+  .submit{width:100%;padding:13px;border:0;border-radius:11px;background:var(--accent);color:#fff;font:600 15px/1 inherit;cursor:pointer;margin-top:8px}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .side h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 14px}
+  .empty{color:var(--muted);text-align:center;padding:60px 10px;border:1px dashed var(--line);border-radius:12px}
+  .gauge{display:flex;align-items:center;gap:20px;margin-bottom:18px}
+  .ring{--p:0;--c:var(--cold);width:118px;height:118px;border-radius:50%;flex:none;
+        background:conic-gradient(var(--c) calc(var(--p)*1%),#ecebe8 0);display:grid;place-items:center;transition:--p .6s}
+  .ring>div{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+  .ring b{font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
+  .ring small{display:block;color:var(--muted);font-size:11px}
+  .band{display:inline-flex;align-items:center;gap:6px;font-weight:700;padding:4px 11px;border-radius:999px;font-size:14px}
+  .band.Chaud{background:#fbe6de;color:#9e3410}.band.Tiède{background:#fbefd2;color:#7a5200}.band.Froid{background:#e1ecfa;color:#1d528f}
+  .sla{color:var(--ink2);font-size:13px;margin-top:6px}
+  .reasons{list-style:none;padding:0;margin:0 0 16px}
+  .reasons li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+  .arrow{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:700;flex:none}
+  .up{background:#e2f3ea;color:var(--ok)}.down{background:#f3e5e1;color:#a23b1c}
+  .bar{height:6px;border-radius:3px;background:#ecebe8;flex:1;max-width:90px;margin-left:auto}
+  .bar i{display:block;height:100%;border-radius:3px;background:var(--ink2)}
+  .nba{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .nba b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:3px}
+  .crm{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+  .crm a{color:var(--accent);font-weight:600}
+  .pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:#e2f3ea;color:var(--ok);font-weight:600}
+  .pill.err{background:#f8e3df;color:#a23b1c}
+  .history{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  .history h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+  .history div{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+  footer{grid-column:1/-1;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">HD</div>Horizon Digital Academy <span style="font-weight:400;color:var(--muted)">· marque fictive</span></div>
+    <span class="tag">Démo équipe 12 · Lead scoring IA → EspoCRM</span>
+  </header>
+
+  <section class="card">
+    <h1>Executive Master en Data &amp; Marketing digital</h1>
+    <p class="lede">Format soir et week-end à Tanger et Casablanca. Recevez la brochure et un conseiller vous rappelle.</p>
+    <form id="f">
+      <div class="grid2">
+        <div class="field"><label for="fn">Prénom</label><input id="fn" type="text" required value="Salma"></div>
+        <div class="field"><label for="ln">Nom</label><input id="ln" type="text" required value="Bennani"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="em">E-mail</label><input id="em" type="email" required value="salma.bennani@example.com"></div>
+        <div class="field"><label for="ph">Téléphone</label><input id="ph" type="tel" value="+212 6 00 00 00 00"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="occ">Situation actuelle</label>
+          <select id="occ"><option value="Working Professional">En poste</option><option value="Unemployed">Sans emploi / en recherche</option><option value="Student">Étudiant(e)</option><option value="Unknown">Je préfère ne pas dire</option></select></div>
+        <div class="field"><label for="spec">Domaine visé</label>
+          <select id="spec"><option value="Marketing & Digital">Marketing &amp; digital</option><option value="Finance">Finance</option><option value="Management">Management / RH</option><option value="Tech & Ops">Tech &amp; opérations</option><option value="Unknown">Je ne sais pas encore</option></select></div>
+      </div>
+      <div class="field"><label for="src">Comment nous avez-vous connus ?</label>
+        <select id="src"><option value="Google">Publicité Google</option><option value="Organic Search">Recherche Google (naturel)</option><option value="Reference">Recommandation d'un ancien</option><option value="Social Media">Réseaux sociaux</option><option value="Direct Traffic">Je connaissais le site</option><option value="Olark Chat">Chat du site</option><option value="Referral Sites">Site partenaire / annuaire</option></select></div>
+      <label class="check"><input type="checkbox" id="copy"> Je veux le guide gratuit « Réussir sa reconversion data »</label>
+      <label class="check"><input type="checkbox" id="dne"> Je ne souhaite pas recevoir d'e-mails</label>
+      <label class="check"><input type="checkbox" id="consent" required checked> J'accepte que mes données soient traitées pour être recontacté(e) et qu'un score d'intérêt soit calculé (loi 09-08, CNDP).</label>
+
+      <details open>
+        <summary>Comportement observé par le tracking web (simulé pour la démo)</summary>
+        <div class="slider"><span>Visites du site</span><input id="vis" type="range" min="0" max="20" step="1" value="4"><output for="vis"></output></div>
+        <div class="slider"><span>Temps sur le site (min)</span><input id="tim" type="range" min="0" max="40" step="0.5" value="18"><output for="tim"></output></div>
+        <div class="slider"><span>Pages par visite</span><input id="pag" type="range" min="0" max="10" step="0.5" value="3"><output for="pag"></output></div>
+        <div class="slider" style="grid-template-columns:150px 1fr"><span>Dernière activité</span>
+          <select id="act"><option value="Email Opened">E-mail ouvert</option><option value="SMS Sent">SMS reçu</option><option value="Email Link Clicked">Lien e-mail cliqué</option><option value="Page Visited on Website">Page visitée</option><option value="Olark Chat Conversation">Conversation chat</option><option value="Form Submitted on Website">Formulaire soumis</option><option value="Email Bounced">E-mail rejeté</option></select></div>
+        <div class="presets"><span style="font-size:12px;color:var(--muted);align-self:center">Profils :</span>
+          <button type="button" data-p="hot">Cadre très engagé</button><button type="button" data-p="warm">Indécis</button><button type="button" data-p="cold">Curieux de passage</button></div>
+      </details>
+      <button class="submit" id="go" type="submit">Recevoir la brochure</button>
+    </form>
+  </section>
+
+  <aside class="card side" aria-live="polite">
+    <h2>Vue commerciale · temps réel</h2>
+    <div id="out"><div class="empty">Soumettez le formulaire : le lead est scoré par le modèle puis créé dans EspoCRM avec son explication.</div></div>
+    <div class="history" id="hist" hidden><h3>Leads de la session</h3><div id="histRows"></div></div>
+  </aside>
+  <footer>Modèle LightGBM entraîné sur 9 240 leads publics (X Education) · explications TreeSHAP · intégration API REST EspoCRM</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = {Chaud:'var(--hot)', 'Tiède':'var(--warm)', Froid:'var(--cold)'};
+['vis','tim','pag'].forEach(id => { const o = document.querySelector(`output[for=${id}]`); const u = () => o.textContent = $(id).value; $(id).addEventListener('input', u); u(); });
+const PRESETS = {
+  hot:  {fn:'Omar', ln:'Alaoui', occ:'Working Professional', spec:'Marketing & Digital', src:'Reference', vis:6, tim:27, pag:4, act:'SMS Sent', copy:false},
+  warm: {fn:'Imane', ln:'Tazi', occ:'Unemployed', spec:'Finance', src:'Google', vis:3, tim:15, pag:2.5, act:'Email Opened', copy:true},
+  cold: {fn:'Anas', ln:'Saidi', occ:'Unknown', spec:'Unknown', src:'Olark Chat', vis:1, tim:1.5, pag:1, act:'Olark Chat Conversation', copy:false},
+};
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+  const p = PRESETS[b.dataset.p];
+  for (const [k, v] of Object.entries(p)) { if (k === 'copy') $('copy').checked = v; else { $(k).value = v; $(k).dispatchEvent(new Event('input')); } }
+  $('em').value = `${p.fn}.${p.ln}.${Date.now() % 10000}@example.com`.toLowerCase();
+});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  $('go').disabled = true; $('go').textContent = 'Scoring en cours…';
+  const body = {
+    first_name: $('fn').value, last_name: $('ln').value, email: $('em').value, phone: $('ph').value || null,
+    occupation: $('occ').value, specialization: $('spec').value, lead_source: $('src').value,
+    lead_origin: 'Landing Page Submission', do_not_email: $('dne').checked, free_copy_requested: $('copy').checked,
+    consent: $('consent').checked,
+    behaviour: {visits: +$('vis').value, time_on_site_min: +$('tim').value, pages_per_visit: +$('pag').value, last_activity: $('act').value}
+  };
+  try {
+    const r = await fetch('/api/leads', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail ? JSON.stringify(d.detail) : r.status);
+    render(d, body);
+  } catch (err) {
+    $('out').innerHTML = `<div class="empty">Erreur : ${esc(err.message)}</div>`;
+  } finally { $('go').disabled = false; $('go').textContent = 'Recevoir la brochure'; }
+};
+
+function render(d, body) {
+  const max = Math.max(...d.reasons.map(r => Math.abs(r.impact)), 0.01);
+  const reasons = d.reasons.map(r => `<li><span class="arrow ${r.direction === '+' ? 'up' : 'down'}">${r.direction === '+' ? '↑' : '↓'}</span>
+      <span>${esc(r.text)}</span><span class="bar" title="impact ${r.impact}"><i style="width:${Math.round(100*Math.abs(r.impact)/max)}%"></i></span></li>`).join('');
+  const crm = d.crm_error
+    ? `<span class="pill err">EspoCRM injoignable</span><span>${esc(d.crm_error)}</span>`
+    : `<span><span class="pill">Lead ${esc(d.crm_action)} dans EspoCRM</span>${d.task_created ? ' <span class="pill">Tâche « appeler dans l\'heure » créée</span>' : ''}</span>
+       <a href="${esc(d.crm_url)}" target="_blank" rel="noopener">Ouvrir la fiche dans EspoCRM →</a>`;
+  $('out').innerHTML = `
+    <div class="gauge"><div class="ring" style="--p:${d.score};--c:${COLORS[d.band]}"><div><div><b>${d.score}</b><small>/ 100</small></div></div></div>
+      <div><div style="font-weight:700;font-size:18px">${esc(body.first_name)} ${esc(body.last_name)}</div>
+        <span class="band ${d.band}">${d.band}</span><div class="sla">${esc(d.sla)}</div></div></div>
+    <ul class="reasons">${reasons}</ul>
+    <div class="nba"><b>Action recommandée</b>${esc(d.next_best_action)}</div>
+    <div class="crm">${crm}</div>`;
+  $('hist').hidden = false;
+  $('histRows').insertAdjacentHTML('afterbegin', `<div><span>${esc(body.first_name)} ${esc(body.last_name)}</span><span class="band ${d.band}" style="font-size:12px;padding:1px 8px">${d.score} · ${d.band}</span></div>`);
+}
+</script>
+</body>
+</html>

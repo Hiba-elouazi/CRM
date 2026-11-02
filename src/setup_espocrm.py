@@ -1,0 +1,148 @@
+"""Configure EspoCRM pour le lead scoring (à lancer une fois, avec un compte administrateur).
+
+  python src/setup_espocrm.py --url http://localhost:8080 --user admin --password <mdp>
+
+Étapes (toutes idempotentes) :
+  1. crée les champs personnalisés du lead (Score IA, Segment IA, Raisons, Action recommandée...)
+  2. ajoute un panneau « Scoring IA » à la fiche lead, met le score dans la vue liste et les filtres
+  3. trie la liste des leads par Score IA décroissant
+  4. crée un rôle et un utilisateur API « lead-scoring-bot » et écrit sa clé dans .env
+  5. (option --webhook-url) crée le webhook Lead.create -> API de scoring, pour scorer
+     automatiquement les leads saisis à la main dans EspoCRM
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from crm_mapping import CUSTOM_FIELDS  # noqa: E402
+from espocrm_client import EspoCRM  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+PANEL_LABEL = "Scoring IA"
+
+
+def ensure_fields(crm: EspoCRM) -> None:
+    existing = crm.get("Metadata", key="entityDefs.Lead.fields") or {}
+    for f in CUSTOM_FIELDS:
+        name = "c" + f["name"][0].upper() + f["name"][1:]
+        if name in existing:
+            print(f"  = {name} existe déjà")
+            continue
+        crm.post("Admin/fieldManager/Lead", f)
+        print(f"  + {name}")
+
+
+def ensure_layouts(crm: EspoCRM) -> None:
+    crm.put("Lead/layout/list", [
+        {"name": "name", "link": True, "width": 17},
+        {"name": "cScoreIa", "width": 9},
+        {"name": "cSegmentIa", "width": 10},
+        {"name": "cSituationPro", "width": 15},
+        {"name": "cSourceAcquisition", "width": 16},
+        {"name": "cTempsSite", "width": 11},
+        {"name": "status", "width": 9},
+        {"name": "createdAt"},
+    ])
+    detail = [p for p in crm.get("Lead/layout/detail") if p.get("label") != PANEL_LABEL]
+    detail.insert(0, {"label": PANEL_LABEL, "rows": [
+        [{"name": "cScoreIa"}, {"name": "cSegmentIa"}],
+        [{"name": "cActionRecommandee", "fullWidth": True}],
+        [{"name": "cRaisonsScore", "fullWidth": True}],
+        [{"name": "cTempsSite"}, {"name": "cVisites"}],
+        [{"name": "cPagesParVisite"}, {"name": "cDerniereActivite"}],
+        [{"name": "cOrigineLead"}, {"name": "cSourceAcquisition"}],
+        [{"name": "cSituationPro"}, {"name": "cSpecialisation"}],
+        [{"name": "cRefusEmail"}, {"name": "cGuideTelecharge"}],
+        [{"name": "cDateScore"}, False],
+    ]})
+    crm.put("Lead/layout/detail", detail)
+    filters = crm.get("Lead/layout/filters")
+    for f in ["cScoreIa", "cSegmentIa", "cSourceAcquisition", "cSituationPro"]:
+        if f not in filters:
+            filters.insert(0, f)
+    crm.put("Lead/layout/filters", filters)
+    print("  ✓ vues liste, fiche et filtres")
+
+
+def ensure_sorting(crm: EspoCRM) -> None:
+    try:
+        crm.post("EntityManager/action/updateEntity", {"name": "Lead", "sortBy": "cScoreIa", "sortDirection": "desc"})
+        print("  ✓ tri par défaut : Score IA décroissant")
+    except RuntimeError as e:  # dépend de la version d'EspoCRM
+        print("  ! tri par défaut non modifié :", e)
+
+
+def ensure_api_user(crm: EspoCRM) -> str | None:
+    roles = crm.get("Role", maxSize=50, **{"where[0][type]": "equals", "where[0][attribute]": "name",
+                                           "where[0][value]": "Lead scoring API"})["list"]
+    role = {"name": "Lead scoring API", "assignmentPermission": "all", "userPermission": "all",
+            "data": {
+                "Lead": {"create": "yes", "read": "all", "edit": "all", "delete": "no", "stream": "all"},
+                "Task": {"create": "yes", "read": "all", "edit": "all", "delete": "no"},
+                "Note": {"create": "yes", "read": "all", "edit": "own", "delete": "no"},
+                "User": {"read": "all"}}, "fieldData": {}}
+    if roles:
+        role_id = roles[0]["id"]
+        crm.put(f"Role/{role_id}", role)
+    else:
+        role_id = crm.post("Role", role)["id"]
+    users = crm.get("User", maxSize=5, **{"where[0][type]": "equals", "where[0][attribute]": "userName",
+                                          "where[0][value]": "lead-scoring-bot"})["list"]
+    if users:
+        print("  = utilisateur API lead-scoring-bot existe déjà (clé dans .env)")
+        return None
+    user = crm.post("User", {"userName": "lead-scoring-bot", "lastName": "Lead scoring bot", "type": "api",
+                             "authMethod": "ApiKey", "rolesIds": [role_id]})
+    key = user.get("apiKey")
+    print(f"  + utilisateur API lead-scoring-bot (clé : {key[:6]}…)")
+    return key
+
+
+def ensure_webhook(crm: EspoCRM, url: str) -> None:
+    hooks = crm.get("Webhook", maxSize=50)["list"]
+    if any(h["event"] == "Lead.create" and h["url"] == url for h in hooks):
+        print("  = webhook déjà présent")
+        return
+    crm.post("Webhook", {"event": "Lead.create", "url": url, "isActive": True})
+    print(f"  + webhook Lead.create -> {url}")
+
+
+def write_env(url: str, key: str) -> None:
+    env = ROOT / ".env"
+    lines = [ln for ln in (env.read_text().splitlines() if env.exists() else [])
+             if not ln.startswith(("ESPO_URL=", "ESPO_API_KEY="))]
+    lines += [f"ESPO_URL={url}", f"ESPO_API_KEY={key}"]
+    env.write_text("\n".join(lines) + "\n")
+    print("  ✓ .env mis à jour")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", default="http://localhost:8080")
+    ap.add_argument("--user", default="admin")
+    ap.add_argument("--password", required=True)
+    ap.add_argument("--webhook-url", help="ex. http://scoring-api:8000/webhooks/espocrm/lead")
+    a = ap.parse_args()
+    crm = EspoCRM(a.url, api_key="", user=a.user, password=a.password)
+    print(f"Connecté à {a.url} en tant que {crm.me()['userName']}")
+    print("1. Champs personnalisés"); ensure_fields(crm)
+    print("2. Mise en page"); ensure_layouts(crm)
+    print("3. Tri"); ensure_sorting(crm)
+    print("4. Utilisateur API")
+    key = ensure_api_user(crm)
+    if key:
+        write_env(a.url, key)
+    if a.webhook_url:
+        print("5. Webhook"); ensure_webhook(crm, a.webhook_url)
+    try:
+        crm.post("Admin/rebuild", {})
+    except RuntimeError:
+        pass
+    print("Terminé.")
+
+
+if __name__ == "__main__":
+    main()
