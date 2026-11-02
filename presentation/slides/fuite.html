@@ -1,0 +1,20 @@
+<section id="fuite" data-transition="fade" style="background:#14213D;color:#F6F4EF;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#F2A07B;font-weight:600">2 · Le piège à éviter</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#F6F4EF">Un AUC de 0,976… et pourtant inutilisable</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;border:2px dashed #4A5A7E;border-radius:20px;padding:48px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#8E9BB5;font-weight:600">Avec fuite de données</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#8E9BB5;text-decoration:line-through #8E9BB5">0,976</p>
+<p style="font-size:30px;line-height:1.4;color:#B8C2D6">Utilise <b style="color:#F6F4EF">Tags</b> et <b style="color:#F6F4EF">Lead Quality</b>, remplies par le commercial <b style="color:#F6F4EF">après</b> l’appel. Exemple : « Closed by Horizzon » = 99&#160;% de conversion.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#1D2E52;border:2px solid #F2A07B;border-radius:20px;padding:48px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#F2A07B;font-weight:600">Notre modèle</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#F6F4EF">0,889</p>
+<p style="font-size:30px;line-height:1.4;color:#B8C2D6">N’utilise que ce que l’on sait <b style="color:#F6F4EF">avant</b> d’appeler : comportement web, engagement, profil, source. C’est le chiffre honnête.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#8E9BB5">Avec ces colonnes, l’exactitude monte aussi à 93&#160;% : séduisant, mais elle mesure le passé.</p><p style="font-size:24px;color:#8E9BB5">5 / 16</p></div>
+<aside>La fuite de données (45 s), c’est notre point de lecture critique le plus important. Dans ce jeu de données, certaines colonnes sont remplies par le commercial après l’appel, par exemple la colonne Tags avec des valeurs comme « Closed by Horizzon » ou « Ringing ». Si on les donne au modèle, il obtient 0,976 d’AUC et 93 % d’exactitude, ce qui semble excellent. Mais c’est de la triche : au moment où il faut décider qui appeler, ces colonnes sont vides. Nous les avons exclues, et notre modèle n’utilise que l’information disponible avant l’appel. Son 0,889 est moins spectaculaire, mais c’est celui qu’on obtiendrait vraiment en production.</aside>
+</section>

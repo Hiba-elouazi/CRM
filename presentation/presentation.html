@@ -1,0 +1,381 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lead scoring IA — Équipe 12</title><style>
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: block;
+  src: url(assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: block;
+  src: url(assets/fonts/space-grotesk-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-display: block;
+  src: url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-display: block;
+  src: url(assets/fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-display: block;
+  src: url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-display: block;
+  src: url(assets/fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-display: block;
+  src: url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-display: block;
+  src: url(assets/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #2b2b2b; }
+body { font-family: 'IBM Plex Sans', Arial, sans-serif; }
+.frame { position: relative; width: min(100vw - 32px, 1600px); aspect-ratio: 16 / 9; margin: 16px auto; overflow: hidden;
+         box-shadow: 0 6px 24px rgba(0,0,0,.35); border-radius: 6px; }
+section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
+          transform-origin: 0 0; transform: scale(var(--s, .5)); }
+section div:not([style*="display"]) { display: flex; flex-direction: column; }
+section h1 { font-size: 96px; font-weight: 600; line-height: 1.1; }
+section h2 { font-size: 64px; font-weight: 600; line-height: 1.15; }
+section h3 { font-size: 44px; font-weight: 600; line-height: 1.2; }
+section p, section li { font-size: 32px; line-height: 1.4; }
+section ul { padding-left: 1.2em; }
+section b { font-weight: 600; }
+section table { border-collapse: collapse; width: 100%; }
+section th, section td { padding: .35em .6em; border-bottom: 1px solid rgba(20,33,61,.18); vertical-align: top; text-align: left; }
+section th { font-weight: 600; }
+section aside { display: none; }
+section img { display: block; }
+.title { color: #ddd; font: 14px/1.4 system-ui, sans-serif; text-align: center; margin-top: 16px; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; }
+  .title { display: none; }
+  .frame { width: 1920px; height: 1080px; margin: 0; box-shadow: none; border-radius: 0; break-after: page; }
+  section { transform: none; }
+}
+</style></head><body><div class="frame" id="s1"><section id="cover" data-transition="fade" style="background:#14213D;color:#F6F4EF;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="position:absolute;left:1240px;top:250px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle at 50% 50%, #1D2E52 0%, #14213D 70%)"></div>
+<svg aria-label="Jauge de score à 99 sur 100" style="position:absolute;left:1300px;top:310px;width:360px;height:360px" width="360" height="360" viewBox="0 0 360 360"><circle cx="180" cy="180" r="150" fill="none" stroke="#2A3A5E" stroke-width="28"/><circle cx="180" cy="180" r="150" fill="none" stroke="#E0622B" stroke-width="28" stroke-linecap="round" stroke-dasharray="933 943" transform="rotate(-90 180 180)"/></svg>
+<p style="position:absolute;left:1300px;top:392px;width:360px;font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;text-align:center;color:#F6F4EF">99</p>
+<p style="position:absolute;left:1300px;top:545px;width:360px;font-size:28px;text-align:center;color:#B8C2D6">/ 100 · <span style="color:#F2A07B">Chaud</span></p>
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#F2A07B;font-weight:600">Webmarketing et CRM · ENSAH · TDIA3 · 2026/2027</p>
+<div style="display:flex;flex-direction:column;gap:32px;width:1060px">
+<h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:96px;font-weight:600;line-height:1.05;letter-spacing:-2px;color:#F6F4EF">Appeler d’abord ceux qui vont s’inscrire</h1>
+<p style="font-size:44px;line-height:1.25;color:#B8C2D6">Lead scoring prédictif par IA, connecté à EspoCRM</p>
+</div>
+<div style="display:flex;flex-direction:row;gap:64px">
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;color:#8E9BB5">Équipe 12</p><p style="font-size:32px;font-weight:600">Hiba El Ouazi · Nourhane</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;color:#8E9BB5">Encadrante</p><p style="font-size:32px">Pr. Sara Ouald Chaib</p></div>
+</div>
+<aside>Ouverture (15 s). « Bonjour, nous sommes l’équipe 12. Notre question est simple : quand une école reçoit des centaines de demandes d’information, qui faut-il rappeler en premier ? Nous avons construit un modèle d’IA qui donne un score de 0 à 100 à chaque prospect, et qui l’écrit directement dans le CRM EspoCRM. »</aside>
+</section>
+</div><p class="title">1 / 16</p><div class="frame" id="s2"><section id="probleme" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">1 · Le sujet</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Les commerciaux rappellent les leads dans l’ordre d’arrivée</h2>
+</div>
+<div style="display:grid;grid-template-columns:600px 1fr;gap:96px;align-items:center;flex:1">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:200px;font-weight:600;line-height:1;letter-spacing:-6px;color:#B8441A">38,5&#160;%</p>
+<p style="font-size:32px;line-height:1.35;color:#4A5568">des leads finissent par s’inscrire. Les 61,5&#160;% restants occupent autant de temps d’appel.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:6px;border-left:4px solid #1F5FAE;padding:4px 0 4px 28px"><h3 style="font-size:36px;font-weight:600;color:#14213D">Des leads de partout</h3><p style="font-size:28px;line-height:1.4;color:#4A5568">Google Ads, recherche naturelle, chat, recommandations, formulaires publicitaires.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;border-left:4px solid #1F5FAE;padding:4px 0 4px 28px"><h3 style="font-size:36px;font-weight:600;color:#14213D">Une capacité d’appel limitée</h3><p style="font-size:28px;line-height:1.4;color:#4A5568">Impossible de tout rappeler vite : on appelle au hasard de l’arrivée.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;border-left:4px solid #1F5FAE;padding:4px 0 4px 28px"><h3 style="font-size:36px;font-weight:600;color:#14213D">Un lead chaud rappelé tard est perdu</h3><p style="font-size:28px;line-height:1.4;color:#4A5568">Pendant qu’on appelle des curieux, les prospects prêts à s’inscrire attendent ou partent chez un concurrent.</p></div>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Données : X Education Lead Scoring, 9&#160;240 leads réels anonymisés</p><p style="font-size:24px;color:#6B7280">2 / 16</p></div>
+<aside>Le problème (1 min). Le parcours client classique : une annonce ou une recherche Google, une visite sur le site, un formulaire, puis un appel d’un conseiller. C’est l’étape qualification du parcours client vue en cours. Dans nos données réelles, seuls 38,5 % des leads s’inscrivent. Si on les appelle dans l’ordre d’arrivée, on passe la majorité du temps sur des gens qui ne s’inscriront pas, et les meilleurs prospects attendent. Le sujet est actuel : toutes les écoles privées et les entreprises qui font de la publicité en ligne au Maroc ont ce problème, et l’IA permet maintenant de le traiter avec des outils gratuits.</aside>
+</section>
+</div><p class="title">2 / 16</p><div class="frame" id="s3"><section id="objectifs" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">1 · Le sujet</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Objectif : un score de 0 à 100 sur chaque lead, dans le CRM</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:40px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#1F5FAE;font-weight:600">Classer</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;line-height:1.15">AUC &gt; 0,85</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">sur des leads que le modèle n’a jamais vus, sans tricher avec des données post-appel.</p>
+<p style="font-size:24px;font-weight:600;color:#1B7A4E">Atteint : 0,889</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:40px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#1F5FAE;font-weight:600">Prioriser</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;line-height:1.15">× 2 de conversion</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">dans les 30&#160;% de leads appelés en premier, par rapport à l’ordre d’arrivée.</p>
+<p style="font-size:24px;font-weight:600;color:#1B7A4E">Atteint : × 2,1 (81,5&#160;%)</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:40px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#1F5FAE;font-weight:600">Agir</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;line-height:1.15">Dans EspoCRM</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">score, segment, 3 raisons et action recommandée sur la fiche, tâche urgente pour les leads chauds.</p>
+<p style="font-size:24px;font-weight:600;color:#1B7A4E">Atteint : temps réel + webhook</p>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.45;color:#4A5568"><b style="color:#14213D">Lien avec le cours :</b> parcours client (acquisition → lead → qualification → conversion), CRM (pipeline des prospects), SEO / SEA (la source d’acquisition est une variable du score).</p>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Équipe 12 · Lead scoring IA</p><p style="font-size:24px;color:#6B7280">3 / 16</p></div>
+<aside>Objectifs mesurables (1 min). Voici nos trois objectifs chiffrés. Un : bien classer les leads, mesuré par l’AUC, qui vaut 0,5 pour le hasard et 1 pour un classement parfait ; cible 0,85, nous obtenons 0,889. Deux : doubler le taux de conversion des leads appelés en premier ; nous obtenons 2,1 fois. Trois : que le score arrive là où travaillent les commerciaux, dans EspoCRM, en temps réel. Le lien avec le cours : c’est l’étape qualification du parcours client, dans le pipeline du CRM, et la source SEO ou SEA fait partie du score.</aside>
+</section>
+</div><p class="title">3 / 16</p><div class="frame" id="s4"><section id="donnees" data-transition="fade" style="background:#ECE8DF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">2 · Méthode et outils</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Des données réelles : 9&#160;240 leads d’une école de formation</h2>
+</div>
+<div style="display:grid;grid-template-columns:560px 1fr;gap:80px">
+<div style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:24px;color:#6B7280">Source</p><p style="font-size:32px;line-height:1.35">X Education Lead Scoring, jeu public (Kaggle), leads anonymisés</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:24px;color:#6B7280">Cible</p><p style="font-size:32px;line-height:1.35">Le lead s’est-il inscrit ? (oui pour 38,5&#160;%)</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:24px;color:#6B7280">Évaluation</p><p style="font-size:32px;line-height:1.35">75&#160;% entraînement, 25&#160;% test (2&#160;310 leads jamais vus), validation croisée à 5 plis</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;color:#6B7280">11 variables retenues sur 37 colonnes</p>
+<table style="font-size:28px;color:#14213D;background:#F6F4EF;border-radius:12px">
+<tr><th style="width:34%;text-align:left">Famille</th><th style="width:66%;text-align:left">Variables</th></tr>
+<tr><td>Comportement web</td><td>temps passé, visites, pages par visite</td></tr>
+<tr><td>Engagement</td><td>dernière activité (e-mail ouvert, SMS, chat…)</td></tr>
+<tr><td>Profil</td><td>situation professionnelle, spécialisation</td></tr>
+<tr><td>Acquisition</td><td>origine du lead, source (SEA, SEO, chat…)</td></tr>
+<tr><td>Consentements</td><td>refus des e-mails, guide téléchargé, pays</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">« Select » (champ laissé par défaut) devient « Non renseigné » : ne pas répondre est en soi un signal.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Équipe 12 · Lead scoring IA</p><p style="font-size:24px;color:#6B7280">4 / 16</p></div>
+<aside>Les données (45 s). Nous avons utilisé un jeu de données public et réel : 9 240 leads d’une école de formation en ligne, X Education, publié sur Kaggle. Pour chaque lead on connaît son comportement sur le site, sa dernière interaction, son profil et sa source d’acquisition, et surtout s’il s’est inscrit ou non. Nous gardons un quart des leads de côté pour le test final : le modèle ne les voit jamais pendant l’entraînement. Détail important : beaucoup de champs du formulaire restent sur « Select ». Nous les traitons comme « non renseigné », car un prospect qui ne dit pas sa situation est en fait beaucoup moins susceptible de s’inscrire.</aside>
+</section>
+</div><p class="title">4 / 16</p><div class="frame" id="s5"><section id="fuite" data-transition="fade" style="background:#14213D;color:#F6F4EF;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#F2A07B;font-weight:600">2 · Le piège à éviter</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#F6F4EF">Un AUC de 0,976… et pourtant inutilisable</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;border:2px dashed #4A5A7E;border-radius:20px;padding:48px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#8E9BB5;font-weight:600">Avec fuite de données</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#8E9BB5;text-decoration:line-through #8E9BB5">0,976</p>
+<p style="font-size:30px;line-height:1.4;color:#B8C2D6">Utilise <b style="color:#F6F4EF">Tags</b> et <b style="color:#F6F4EF">Lead Quality</b>, remplies par le commercial <b style="color:#F6F4EF">après</b> l’appel. Exemple : « Closed by Horizzon » = 99&#160;% de conversion.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#1D2E52;border:2px solid #F2A07B;border-radius:20px;padding:48px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#F2A07B;font-weight:600">Notre modèle</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#F6F4EF">0,889</p>
+<p style="font-size:30px;line-height:1.4;color:#B8C2D6">N’utilise que ce que l’on sait <b style="color:#F6F4EF">avant</b> d’appeler : comportement web, engagement, profil, source. C’est le chiffre honnête.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#8E9BB5">Avec ces colonnes, l’exactitude monte aussi à 93&#160;% : séduisant, mais elle mesure le passé.</p><p style="font-size:24px;color:#8E9BB5">5 / 16</p></div>
+<aside>La fuite de données (45 s), c’est notre point de lecture critique le plus important. Dans ce jeu de données, certaines colonnes sont remplies par le commercial après l’appel, par exemple la colonne Tags avec des valeurs comme « Closed by Horizzon » ou « Ringing ». Si on les donne au modèle, il obtient 0,976 d’AUC et 93 % d’exactitude, ce qui semble excellent. Mais c’est de la triche : au moment où il faut décider qui appeler, ces colonnes sont vides. Nous les avons exclues, et notre modèle n’utilise que l’information disponible avant l’appel. Son 0,889 est moins spectaculaire, mais c’est celui qu’on obtiendrait vraiment en production.</aside>
+</section>
+</div><p class="title">5 / 16</p><div class="frame" id="s6"><section id="architecture" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">2 · Méthode et outils</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Architecture : du formulaire à la fiche EspoCRM</h2>
+<div style="position:absolute;left:128px;top:400px;width:300px;height:200px;background:#FFFFFF;border:1px solid #CFC8B8;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:600;color:#14213D">Landing page</h3><p style="font-size:24px;line-height:1.35;color:#4A5568">formulaire + tracking des visites</p></div>
+<div style="position:absolute;left:540px;top:400px;width:320px;height:200px;background:#FFFFFF;border:2px solid #1F5FAE;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:600;color:#14213D">API de scoring</h3><p style="font-size:24px;line-height:1.35;color:#4A5568">FastAPI · Python, temps réel</p></div>
+<div style="position:absolute;left:540px;top:720px;width:320px;height:200px;background:#E3ECF8;border:1px solid #9DB8E0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:600;color:#14213D">Modèle LightGBM</h3><p style="font-size:24px;line-height:1.35;color:#4A5568">score 0–100 + 3 raisons (TreeSHAP)</p></div>
+<div style="position:absolute;left:1060px;top:400px;width:320px;height:200px;background:#14213D;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:600;color:#F6F4EF">EspoCRM 9.2.4</h3><p style="font-size:24px;line-height:1.35;color:#B8C2D6">15 champs IA créés par l’API</p></div>
+<div style="position:absolute;left:1060px;top:720px;width:320px;height:200px;background:#FFFFFF;border:1px solid #CFC8B8;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:600;color:#14213D">Commercial</h3><p style="font-size:24px;line-height:1.35;color:#4A5568">saisit un lead à la main (salon, appel)</p></div>
+<div style="position:absolute;left:1480px;top:360px;width:312px;height:140px;background:#FBEDE5;border:1px solid #EBB79C;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><h3 style="font-size:28px;font-weight:600;color:#14213D">Fiche prospect</h3><p style="font-size:24px;line-height:1.3;color:#4A5568">score, segment, raisons</p></div>
+<div style="position:absolute;left:1480px;top:530px;width:312px;height:140px;background:#FBEDE5;border:1px solid #EBB79C;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><h3 style="font-size:28px;font-weight:600;color:#14213D">Tâche urgente</h3><p style="font-size:24px;line-height:1.3;color:#4A5568">« appeler dans l’heure »</p></div>
+<div style="position:absolute;left:1480px;top:700px;width:312px;height:140px;background:#FBEDE5;border:1px solid #EBB79C;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><h3 style="font-size:28px;font-weight:600;color:#14213D">Note explicative</h3><p style="font-size:24px;line-height:1.3;color:#4A5568">action recommandée</p></div>
+<svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none" viewBox="0 0 1920 1080" aria-hidden="true"><defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FAE"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8441A"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8441A"/></marker><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8441A"/></marker><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8441A"/></marker></defs><line x1="428" y1="500" x2="540" y2="500" stroke="#14213D" stroke-width="3" marker-end="url(#m0)"/><line x1="860" y1="470" x2="1060" y2="470" stroke="#1F5FAE" stroke-width="3" marker-end="url(#m1)"/><line x1="1060" y1="540" x2="860" y2="540" stroke="#B8441A" stroke-width="3" stroke-dasharray="12 9" marker-end="url(#m2)"/><line x1="700" y1="600" x2="700" y2="720" stroke="#14213D" stroke-width="3" marker-start="url(#m3)" marker-end="url(#m3)"/><line x1="1220" y1="720" x2="1220" y2="600" stroke="#14213D" stroke-width="3" marker-end="url(#m4)"/><line x1="1380" y1="500" x2="1480" y2="430" stroke="#B8441A" stroke-width="3" marker-end="url(#m5)"/><line x1="1380" y1="500" x2="1480" y2="600" stroke="#B8441A" stroke-width="3" marker-end="url(#m6)"/><line x1="1380" y1="500" x2="1480" y2="770" stroke="#B8441A" stroke-width="3" marker-end="url(#m7)"/></svg><p style="position:absolute;left:860px;top:426px;width:200px;font-size:24px;text-align:center;color:#1F5FAE;font-weight:600">REST · clé API</p>
+<p style="position:absolute;left:860px;top:552px;width:200px;font-size:24px;text-align:center;color:#B8441A;font-weight:600">webhook</p>
+<p style="position:absolute;left:716px;top:642px;width:300px;font-size:24px;color:#4A5568">probabilité, contributions</p>
+<p style="position:absolute;left:1236px;top:642px;width:220px;font-size:24px;color:#4A5568">Lead.create</p>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Testé de bout en bout sur une vraie instance EspoCRM</p><p style="font-size:24px;color:#6B7280">6 / 16</p></div>
+<aside>Architecture (45 s). Un prospect remplit le formulaire de la landing page ; le tracking web fournit son comportement. L’API de scoring, écrite en Python avec FastAPI, appelle le modèle LightGBM, qui renvoie une probabilité et les contributions de chaque variable. L’API crée alors le prospect dans EspoCRM par son API REST, avec une clé API dédiée : score, segment, trois raisons, action recommandée, une note dans le flux et, si le lead est chaud, une tâche « appeler dans l’heure ». Deuxième chemin : si un commercial saisit un lead à la main, EspoCRM envoie un webhook Lead.create et l’API le score automatiquement. Tout cela a été testé sur une vraie instance d’EspoCRM 9.2.4.</aside>
+</section>
+</div><p class="title">6 / 16</p><div class="frame" id="s7"><section id="outils" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">2 · Méthode et outils</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Les outils, et pourquoi EspoCRM</h2>
+</div>
+<table style="font-size:24px;color:#14213D">
+<tr><th style="width:22%;text-align:left">Outil</th><th style="width:32%;text-align:left">Rôle</th><th style="width:46%;text-align:left">Offre gratuite (vérifiée le 2/11/2026)</th></tr>
+<tr style="background:#FBEDE5"><td><b>EspoCRM 9.2.4</b></td><td>CRM : prospects, champs IA, tâches, webhooks</td><td>Auto-hébergé : gratuit (AGPLv3), utilisateurs illimités. Cloud : dès 15 $/utilisateur/mois. Rapports : Advanced Pack payant.</td></tr>
+<tr><td>Python, LightGBM</td><td>Préparation, modèles, explications</td><td>Open source</td></tr>
+<tr><td>FastAPI</td><td>API temps réel et webhook</td><td>Open source</td></tr>
+<tr><td>Docker, GitHub</td><td>Déploiement, code, notebook</td><td>Gratuit</td></tr>
+</table>
+<div style="display:flex;flex-direction:row;gap:24px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:32px 40px;align-items:center">
+<p style="font-size:26px;line-height:1.45;color:#4A5568"><b style="color:#14213D">Pourquoi EspoCRM plutôt qu’Odoo ?</b> Recommandé par le module pour l’équipe 12 ; API REST simple (utilisateur « API » + clé), champs et mises en page modifiables par l’API, webhooks natifs. Odoo est plus complet, mais plus lourd pour brancher un modèle externe.</p>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Sources : espocrm.com/cloud, espocrm.com/extensions</p><p style="font-size:24px;color:#6B7280">7 / 16</p></div>
+<aside>Les outils (30 s). Le module recommande EspoCRM pour notre équipe, et il est bien adapté : il est gratuit et open source en auto-hébergement, sans limite d’utilisateurs. Nous avons vérifié l’offre actuelle sur le site officiel le 2 novembre : le cloud commence à 15 dollars par utilisateur et par mois avec 3 utilisateurs minimum, et les rapports avancés sont dans une extension payante, l’Advanced Pack, d’où notre tableau de bord séparé. Ce qui compte pour nous, c’est son API REST : un utilisateur de type API avec sa clé, des champs personnalisés créés par l’API et des webhooks natifs. Tout le reste est open source : Python, scikit-learn, LightGBM, FastAPI, Docker.</aside>
+</section>
+</div><p class="title">7 / 16</p><div class="frame" id="s8"><section id="roles" data-transition="fade" style="background:#ECE8DF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">2 · Méthode et outils</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Répartition des rôles</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#F6F4EF;border-radius:16px;padding:48px;border-top:6px solid #1F5FAE">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600">Hiba El Ouazi</h3>
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#1F5FAE;font-weight:600">Données et modèle</p>
+<ul style="font-size:28px;line-height:1.5;color:#4A5568"><li>Exploration et nettoyage des données</li><li>Détection de la fuite de données</li><li>Entraînement et comparaison des modèles</li><li>Explications TreeSHAP, indicateurs métier</li></ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#F6F4EF;border-radius:16px;padding:48px;border-top:6px solid #B8441A">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600">Nourhane</h3>
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#B8441A;font-weight:600">Intégration CRM et démo</p>
+<ul style="font-size:28px;line-height:1.5;color:#4A5568"><li>Installation et configuration d’EspoCRM</li><li>API de scoring, formulaire, webhook</li><li>Synchronisation des leads et des tâches</li><li>Tableau de bord et scénario de démo</li></ul>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.45;color:#4A5568"><b style="color:#14213D">Ensemble :</b> lecture critique des résultats, recommandations, présentation. Chacune peut répondre sur toute la réalisation.</p>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Équipe 12 · Lead scoring IA</p><p style="font-size:24px;color:#6B7280">8 / 16</p></div>
+<aside>Rôles (15 s). [Ajustez cette répartition à ce que vous avez réellement fait.] Hiba s’est occupée des données et du modèle ; Nourhane de l’intégration avec EspoCRM et de la démo. Nous avons fait ensemble la lecture critique et les recommandations, et chacune de nous peut répondre aux questions sur toute la réalisation.</aside>
+</section>
+</div><p class="title">8 / 16</p><div class="frame" id="s9"><section id="demo" data-transition="fade" style="background:#14213D;color:#F6F4EF;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#F2A07B;font-weight:600">3 · Démonstration en direct</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#F6F4EF">Du formulaire au CRM en une seconde</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:64px;align-items:start">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:row;gap:24px;align-items:start"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;color:#F2A07B;width:48px">1</p><p style="font-size:30px;line-height:1.4;color:#DCE2EE"><b style="color:#F6F4EF">« Cadre très engagé »</b> remplit le formulaire : score 99, Chaud, 3 raisons, action recommandée.</p></div>
+<div style="display:flex;flex-direction:row;gap:24px;align-items:start"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;color:#F2A07B;width:48px">2</p><p style="font-size:30px;line-height:1.4;color:#DCE2EE"><b style="color:#F6F4EF">Ouvrir la fiche EspoCRM</b> : panneau « Scoring IA », tâche « appeler dans l’heure ».</p></div>
+<div style="display:flex;flex-direction:row;gap:24px;align-items:start"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;color:#F2A07B;width:48px">3</p><p style="font-size:30px;line-height:1.4;color:#DCE2EE"><b style="color:#F6F4EF">« Curieux de passage »</b> : score bas, nurturing par e-mail, aucune tâche créée.</p></div>
+<div style="display:flex;flex-direction:row;gap:24px;align-items:start"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;color:#F2A07B;width:48px">4</p><p style="font-size:30px;line-height:1.4;color:#DCE2EE"><b style="color:#F6F4EF">Saisie manuelle dans EspoCRM</b> : le webhook score le lead tout seul.</p></div>
+</div>
+<img src="assets/images/demo_form_result.png" alt="Formulaire de démo et vue commerciale : lead scoré 99 sur 100, segment Chaud, avec trois raisons et l’action recommandée" style="width:720px;height:603px;object-fit:contain;border-radius:16px;background:#F6F4EF">
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#8E9BB5">Capture de secours si la démo en direct échoue</p><p style="font-size:24px;color:#8E9BB5">9 / 16</p></div>
+<aside>Démo (4 min). Avant de passer : EspoCRM ouvert sur la liste des prospects, le formulaire ouvert sur localhost:8000, la vidéo de secours prête. Étape 1 : cliquer « Cadre très engagé », envoyer. Montrer le score 99, le segment Chaud et les trois raisons : professionnel en poste, 27 minutes sur le site, a reçu un SMS. Étape 2 : cliquer « Ouvrir la fiche dans EspoCRM » : le panneau Scoring IA, l’action recommandée et la tâche « Appeler … » à droite. Étape 3 : revenir au formulaire, « Curieux de passage » : score proche de 0, nurturing, pas de tâche. Étape 4 : dans EspoCRM, créer un prospect à la main avec un temps de 20 minutes et « Professionnel en poste », enregistrer, puis rafraîchir : le score apparaît grâce au webhook. Bonus si le temps le permet : le simulateur du tableau de bord, en déplaçant le curseur du temps passé.</aside>
+</section>
+</div><p class="title">9 / 16</p><div class="frame" id="s10"><section id="demo-crm" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">3 · Démonstration</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Dans EspoCRM : prospects triés par score</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<img src="assets/images/espocrm_lead_list.png" alt="Liste des prospects dans EspoCRM triée par Score IA, avec segment, situation professionnelle et source d’acquisition" style="width:808px;height:505px;object-fit:contain;border-radius:12px;border:1px solid #DDD8CC;background:#FFFFFF">
+<p style="font-size:26px;color:#4A5568"><b style="color:#14213D">La liste :</b> les commerciaux commencent en haut.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<img src="assets/images/espocrm_lead_detail.png" alt="Fiche prospect dans EspoCRM avec le panneau Scoring IA : score 99, segment Chaud, action recommandée, raisons, et la tâche Appeler dans l’heure" style="width:808px;height:505px;object-fit:contain;border-radius:12px;border:1px solid #DDD8CC;background:#FFFFFF">
+<p style="font-size:26px;color:#4A5568"><b style="color:#14213D">La fiche :</b> le score, ses raisons, l’action et la tâche.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">300 leads de test importés + leads de la démo · noms fictifs, e-mails @example.com</p><p style="font-size:24px;color:#6B7280">10 / 16</p></div>
+<aside>Ce que voient les commerciaux. À gauche, la liste des prospects triée par score IA : ils commencent simplement par le haut. À droite, la fiche : le panneau Scoring IA en premier, avec le score, le segment, l’action recommandée et les trois raisons en français, et la tâche urgente dans la colonne de droite. Les noms sont fictifs, car le jeu de données est anonyme, et les e-mails utilisent le domaine réservé example.com.</aside>
+</section>
+</div><p class="title">10 / 16</p><div class="frame" id="s11"><section id="modeles" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">4 · Résultats</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">LightGBM classe les leads bien mieux qu’une règle simple</h2>
+</div>
+<div style="display:grid;grid-template-columns:1040px 1fr;gap:64px">
+<table style="font-size:26px;color:#14213D">
+<tr><th style="width:52%;text-align:left">Méthode</th><th style="width:24%;text-align:right">AUC valid. croisée</th><th style="width:24%;text-align:right">AUC test</th></tr>
+<tr><td>Ordre d’arrivée (aucun score)</td><td style="text-align:right">—</td><td style="text-align:right">0,500</td></tr>
+<tr><td>Règle : trier par temps sur le site</td><td style="text-align:right">—</td><td style="text-align:right">0,649</td></tr>
+<tr><td>Régression logistique</td><td style="text-align:right">0,895</td><td style="text-align:right">0,874</td></tr>
+<tr><td>Random Forest</td><td style="text-align:right">0,906</td><td style="text-align:right">0,886</td></tr>
+<tr style="background:#DCE7F7"><td><b>LightGBM (retenu)</b></td><td style="text-align:right"><b>0,906</b></td><td style="text-align:right"><b>0,889</b></td></tr>
+<tr><td style="color:#8A8984">Avec fuite (Tags) : écarté</td><td style="text-align:right;color:#8A8984">—</td><td style="text-align:right;color:#8A8984">0,976</td></tr>
+</table>
+<div style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:6px;border-left:4px solid #1F5FAE;padding:4px 0 4px 24px"><h3 style="font-size:32px;font-weight:600">Pourquoi LightGBM</h3><p style="font-size:26px;line-height:1.4;color:#4A5568">Meilleur AUC, rapide, et explicable lead par lead avec TreeSHAP.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;border-left:4px solid #1F5FAE;padding:4px 0 4px 24px"><h3 style="font-size:32px;font-weight:600">Contrainte monotone</h3><p style="font-size:26px;line-height:1.4;color:#4A5568">Plus de temps passé sur le site ne peut jamais faire baisser le score.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;border-left:4px solid #1F5FAE;padding:4px 0 4px 24px"><h3 style="font-size:32px;font-weight:600">Écart LightGBM / Random Forest</h3><p style="font-size:26px;line-height:1.4;color:#4A5568">Faible (&lt; 0,01) : le choix ne tient pas qu’au score.</p></div>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">AUC : 0,5 = hasard, 1 = classement parfait · test sur 2&#160;310 leads jamais vus</p><p style="font-size:24px;color:#6B7280">11 / 16</p></div>
+<aside>Résultats des modèles (40 s). Nous comparons deux références sans IA et trois modèles. Sans score, l’AUC est de 0,5, le hasard. La règle métier la plus simple, trier par temps passé sur le site, donne 0,649. Les trois modèles font beaucoup mieux, autour de 0,87 à 0,89. Nous retenons LightGBM : meilleur AUC en test et en validation croisée, mais l’écart avec la Random Forest est faible, donc le choix tient aussi à la vitesse et aux explications par lead. Nous avons ajouté une contrainte monotone sur le temps passé : sans elle, le score faisait des sauts incohérents quand on augmentait le temps. Si on nous demande : au seuil de 50 %, exactitude 82,4 %, précision 76,6 %, rappel 78,1 %.</aside>
+</section>
+</div><p class="title">11 / 16</p><div class="frame" id="s12"><section id="segments" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">4 · Résultats</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Les leads « Chaud » s’inscrivent à 81,6&#160;%</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:64px">
+<div style="position:relative;width:960px;height:520px">
+<svg aria-label="Taux de conversion réel par segment : Chaud 81,6 %, Tiède 57,4 %, Froid 12,3 %, moyenne 38,5 %" width="960" height="520" viewBox="0 0 960 520" style="width:960px;height:520px"><line x1="0" y1="420" x2="960" y2="420" stroke="#B9B3A6" stroke-width="2"/><rect x="70" y="93.6" width="180" height="326.4" rx="8" fill="#D9541E"/><rect x="390" y="190.4" width="180" height="229.6" rx="8" fill="#C98A00"/><rect x="710" y="370.8" width="180" height="49.2" rx="8" fill="#1F5FAE"/><line x1="0" y1="266" x2="960" y2="266" stroke="#6B7280" stroke-width="2" stroke-dasharray="10 8"/></svg>
+<p style="position:absolute;left:40px;top:38px;width:240px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;text-align:center;color:#14213D">81,6&#160;%</p>
+<p style="position:absolute;left:360px;top:135px;width:240px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;text-align:center;color:#14213D">57,4&#160;%</p>
+<p style="position:absolute;left:680px;top:315px;width:240px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:600;text-align:center;color:#14213D">12,3&#160;%</p>
+<p style="position:absolute;left:40px;top:432px;width:240px;font-size:32px;font-weight:600;text-align:center;color:#14213D">Chaud ≥ 70</p>
+<p style="position:absolute;left:360px;top:432px;width:240px;font-size:32px;font-weight:600;text-align:center;color:#14213D">Tiède 40–69</p>
+<p style="position:absolute;left:680px;top:432px;width:240px;font-size:32px;font-weight:600;text-align:center;color:#14213D">Froid &lt; 40</p>
+<p style="position:absolute;left:40px;top:476px;width:240px;font-size:24px;text-align:center;color:#4A5568">28&#160;% des leads</p>
+<p style="position:absolute;left:360px;top:476px;width:240px;font-size:24px;text-align:center;color:#4A5568">14&#160;% des leads</p>
+<p style="position:absolute;left:680px;top:476px;width:240px;font-size:24px;text-align:center;color:#4A5568">57&#160;% des leads</p>
+<p style="position:absolute;left:740px;top:226px;width:220px;font-size:24px;text-align:right;color:#4A5568">moyenne 38,5&#160;%</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px;justify-content:center">
+<div style="display:flex;flex-direction:column;gap:8px"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:96px;font-weight:600;line-height:1;color:#D9541E">60&#160;%</p><p style="font-size:28px;line-height:1.4;color:#4A5568">des inscriptions viennent des leads « Chaud », qui ne sont que 28&#160;% des leads.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:96px;font-weight:600;line-height:1;color:#1F5FAE">× 2,1</p><p style="font-size:28px;line-height:1.4;color:#4A5568">de conversion pour les « Chaud » par rapport à la moyenne.</p></div>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Conversion réelle mesurée sur les 2&#160;310 leads de test</p><p style="font-size:24px;color:#6B7280">12 / 16</p></div>
+<aside>Les segments (40 s). Nous découpons le score en trois segments avec une règle d’action pour chacun. Les leads Chaud, score de 70 ou plus, sont 28 % des leads et s’inscrivent à 81,6 % : c’est 2,1 fois la moyenne, et 60 % de toutes les inscriptions. Les Tiède, 57 %. Les Froid, plus de la moitié des leads, ne s’inscrivent qu’à 12 % : on ne les appelle pas tout de suite, on les met dans une séquence de nurturing par e-mail. Ces chiffres sont des conversions réelles sur des leads que le modèle n’a jamais vus.</aside>
+</section>
+</div><p class="title">12 / 16</p><div class="frame" id="s13"><section id="impact" data-transition="fade" style="background:#ECE8DF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">4 · Résultats</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Même équipe, même effort : +76&#160;% d’inscriptions</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#F6F4EF;border-radius:20px;padding:48px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#6B7280;font-weight:600">Ordre d’arrivée</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#6B7280">19,2</p>
+<p style="font-size:28px;color:#4A5568">inscriptions par jour</p>
+</div>
+<svg width="120" height="60" viewBox="0 0 100 50" aria-hidden="true" style="flex:none"><path d="M0,15 H60 V0 L100,25 L60,50 V35 H0 z" fill="#D9541E"/></svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#14213D;border-radius:20px;padding:48px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#F2A07B;font-weight:600">Avec le score IA</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#F6F4EF">33,9</p>
+<p style="font-size:28px;color:#B8C2D6">inscriptions par jour</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px">
+<p style="flex:1;font-size:26px;line-height:1.45;color:#4A5568"><b style="color:#14213D">Hypothèse :</b> 100 nouveaux leads par jour, 2 commerciaux × 25 appels. On appelle les 50 meilleurs scores au lieu des 50 premiers arrivés.</p>
+<p style="flex:1;font-size:26px;line-height:1.45;color:#4A5568"><b style="color:#14213D">Lecture critique :</b> simulation sur le jeu de test. Le gain réel dépend aussi de la vitesse de rappel ; à confirmer par un test A/B.</p>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Appeler 30&#160;% des leads par score capte 63,5&#160;% des inscriptions (contre 30&#160;%)</p><p style="font-size:24px;color:#6B7280">13 / 16</p></div>
+<aside>L’impact métier (40 s). Pour parler en inscriptions plutôt qu’en AUC : imaginons 100 nouveaux leads par jour et deux commerciaux qui passent 25 appels chacun. Dans l’ordre d’arrivée, ils obtiennent environ 19 inscriptions par jour. En appelant les 50 meilleurs scores, ils en obtiennent environ 34 : +76 % avec exactement le même effort. Lecture critique : c’est une simulation sur notre jeu de test. Dans la vraie vie, la vitesse de rappel compte aussi, et il faudrait le confirmer par un test A/B, par exemple la moitié des commerciaux avec le score, l’autre moitié sans.</aside>
+</section>
+</div><p class="title">13 / 16</p><div class="frame" id="s14"><section id="limites" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">5 · Limites et recommandations</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Limites</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:36px"><h3 style="font-size:34px;font-weight:600">Données</h3><p style="font-size:26px;line-height:1.4;color:#4A5568">Une école indienne en ligne : un public marocain peut se comporter autrement. Il faut ré-entraîner sur les données de l’entreprise.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:36px"><h3 style="font-size:34px;font-weight:600">Biais</h3><p style="font-size:26px;line-height:1.4;color:#4A5568">Le modèle apprend des décisions passées : un profil peu rappelé hier reste mal scoré demain.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:36px"><h3 style="font-size:34px;font-weight:600">Droit</h3><p style="font-size:26px;line-height:1.4;color:#4A5568">Loi 09-08 et CNDP : informer du profilage, déclarer le traitement, garder un humain dans la décision.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #DDD8CC;border-radius:16px;padding:36px"><h3 style="font-size:34px;font-weight:600">Coût et dérive</h3><p style="font-size:26px;line-height:1.4;color:#4A5568">Hébergement et maintenance à prévoir ; les sources changent, il faut suivre l’AUC et ré-entraîner chaque trimestre.</p></div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Équipe 12 · Lead scoring IA</p><p style="font-size:24px;color:#6B7280">14 / 16</p></div>
+<aside>Limites (30 s). Données : le jeu vient d’une école indienne en ligne ; avant de l’utiliser au Maroc, il faut ré-entraîner le modèle sur les leads de l’entreprise, quelques milliers suffisent. Biais : le modèle apprend des décisions passées des commerciaux. Droit : au Maroc, la loi 09-08 et la CNDP imposent d’informer la personne, c’est pourquoi notre formulaire a une case de consentement, et le commercial garde la décision finale. Coût et dérive : il faut héberger le service et surveiller la performance dans le temps.</aside>
+</section>
+</div><p class="title">14 / 16</p><div class="frame" id="s15"><section id="recommandations" data-transition="fade" style="background:#ECE8DF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">5 · Limites et recommandations</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">3 recommandations pour une entreprise marocaine</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:28px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#F6F4EF;border-radius:16px;padding:40px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1;color:#D9541E">1</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Brancher le tracking web sur le CRM</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Dès le premier jour, avec GA4 ou Matomo : temps, pages, source. C’est ce qui pèse le plus dans le score.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#F6F4EF;border-radius:16px;padding:40px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1;color:#D9541E">2</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Une règle de rappel par segment</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Chaud en moins d’une heure, Tiède sous 48 h, Froid en nurturing ; mesurer le respect dans le CRM.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#F6F4EF;border-radius:16px;padding:40px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1;color:#D9541E">3</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">WhatsApp Business pour les leads chauds</h3>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Canal très utilisé au Maroc, utile pour ceux qui refusent les e-mails ; conformité CNDP dès la conception.</p>
+</div>
+</div>
+<p style="font-size:26px;line-height:1.45;color:#4A5568"><b style="color:#14213D">Pistes d’amélioration :</b> ré-entraîner sur des leads marocains, garder 10&#160;% d’appels au hasard pour mesurer les biais, générer le message de relance personnalisé avec un LLM.</p>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Équipe 12 · Lead scoring IA</p><p style="font-size:24px;color:#6B7280">15 / 16</p></div>
+<aside>Recommandations (30 s). Un : brancher le tracking web sur le CRM dès le départ, parce que le temps passé et la source sont les variables qui pèsent le plus. Deux : fixer une règle de rappel par segment et la mesurer dans le CRM ; le gain vient autant de la vitesse que du modèle. Trois : utiliser WhatsApp Business pour les leads chauds, très utilisé au Maroc, en respectant la CNDP. Pour aller plus loin : ré-entraîner sur des données marocaines, garder une petite part d’appels au hasard pour surveiller les biais, et générer automatiquement le message de relance.</aside>
+</section>
+</div><p class="title">15 / 16</p><div class="frame" id="s16"><section id="merci" data-transition="fade" style="background:#14213D;color:#F6F4EF;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#F2A07B;font-weight:600">Équipe 12 · Hiba El Ouazi · Nourhane</p>
+<div style="display:flex;flex-direction:column;gap:24px">
+<h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:120px;font-weight:600;line-height:1.05;letter-spacing:-3px;color:#F6F4EF">Merci. Vos questions ?</h1>
+<p style="font-size:40px;line-height:1.3;color:#B8C2D6">Un score de 0 à 100, ses raisons et l’action à mener, dans EspoCRM, en moins d’une seconde.</p>
+</div>
+<div style="display:flex;flex-direction:row;gap:64px">
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;color:#8E9BB5">Code, notebook, données</p><p style="font-size:30px;font-weight:600">github.com/Hiba-elouazi/CRM</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;color:#8E9BB5">Tableau de bord interactif</p><p style="font-size:30px;font-weight:600">résultats + simulateur de score</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;color:#8E9BB5">Lancer la démo</p><p style="font-size:30px;font-weight:600">docker compose up</p></div>
+</div>
+<aside>Conclusion (15 s). « En résumé : avec des outils gratuits et un modèle honnête, une école peut appeler d’abord les bons prospects et gagner environ trois quarts d’inscriptions en plus avec la même équipe. Tout est sur GitHub. Merci, nous sommes prêtes pour vos questions. » Questions probables : pourquoi exclure Tags ? (fuite de données, slide 5) ; pourquoi LightGBM et pas Random Forest ? (écart faible, explications et contrainte monotone) ; d’où viennent les noms dans le CRM ? (pseudonymes, le jeu est anonyme) ; comment ça marche si EspoCRM est coupé ? (l’API renvoie quand même le score et signale l’erreur) ; et au Maroc ? (ré-entraîner, CNDP).</aside>
+</section>
+</div><p class="title">16 / 16</p><script>
+const fit = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--s', f.clientWidth / 1920));
+addEventListener('resize', fit); fit();
+</script></body></html>

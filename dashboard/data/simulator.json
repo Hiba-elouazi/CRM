@@ -1,0 +1,380 @@
+[
+ {
+  "feature": "intercept",
+  "kind": "intercept",
+  "level": "",
+  "label": "",
+  "coef": 0.9785245347120978,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "visits",
+  "kind": "numeric",
+  "level": "",
+  "label": "Nombre de visites",
+  "coef": 0.452339586342833,
+  "mean": 1.1608867349081362,
+  "scale": 0.7977207723457488
+ },
+ {
+  "feature": "time_on_site_min",
+  "kind": "numeric",
+  "level": "",
+  "label": "Temps passé sur le site",
+  "coef": 1.414177338941295,
+  "mean": 1.5840962234283185,
+  "scale": 1.2036194593463017
+ },
+ {
+  "feature": "pages_per_visit",
+  "kind": "numeric",
+  "level": "",
+  "label": "Pages vues par visite",
+  "coef": -0.6444375358236085,
+  "mean": 0.9916382178423833,
+  "scale": 0.6716889376347144
+ },
+ {
+  "feature": "do_not_email",
+  "kind": "binary",
+  "level": "",
+  "label": "Refus des e-mails",
+  "coef": -1.2856711417263162,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "free_copy_requested",
+  "kind": "binary",
+  "level": "",
+  "label": "Guide gratuit téléchargé",
+  "coef": -0.24771361551206275,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "country_known",
+  "kind": "binary",
+  "level": "",
+  "label": "Pays renseigné",
+  "coef": -1.833140683129634,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_origin",
+  "kind": "categorical",
+  "level": "API / site web",
+  "label": "Origine du lead",
+  "coef": 0.17784166304241728,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_origin",
+  "kind": "categorical",
+  "level": "Formulaire landing page",
+  "label": "Origine du lead",
+  "coef": -0.7386168024752332,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_origin",
+  "kind": "categorical",
+  "level": "Formulaire publicitaire",
+  "label": "Origine du lead",
+  "coef": 1.856840369703035,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_origin",
+  "kind": "categorical",
+  "level": "Import de fichier",
+  "label": "Origine du lead",
+  "coef": -0.6711449559000485,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Trafic direct",
+  "label": "Source d'acquisition",
+  "coef": -0.2805075137909799,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Google Ads / SEA",
+  "label": "Source d'acquisition",
+  "coef": -0.17097248619316968,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Chat en ligne",
+  "label": "Source d'acquisition",
+  "coef": 0.008900384877297418,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Recherche organique (SEO)",
+  "label": "Source d'acquisition",
+  "coef": -0.03178471308378936,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Autre",
+  "label": "Source d'acquisition",
+  "coef": 0.08103432003539951,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Recommandation",
+  "label": "Source d'acquisition",
+  "coef": 0.16059459342407822,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Sites référents",
+  "label": "Source d'acquisition",
+  "coef": -0.3537746506014434,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Réseaux sociaux",
+  "label": "Source d'acquisition",
+  "coef": -0.6936360121925779,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Non renseigné",
+  "label": "Source d'acquisition",
+  "coef": 0.024724792742767836,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "lead_source",
+  "kind": "categorical",
+  "level": "Site partenaire",
+  "label": "Source d'acquisition",
+  "coef": 1.880341559152581,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "Devenu lead",
+  "label": "Dernière activité",
+  "coef": -0.6102642166377671,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "E-mail rejeté (bounce)",
+  "label": "Dernière activité",
+  "coef": -0.46149037030043266,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "Lien e-mail cliqué",
+  "label": "Dernière activité",
+  "coef": 0.20295327733244653,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "E-mail ouvert",
+  "label": "Dernière activité",
+  "coef": 0.6634618903331754,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "Formulaire soumis",
+  "label": "Dernière activité",
+  "coef": -0.06927252478828662,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "Conversation chat",
+  "label": "Dernière activité",
+  "coef": -0.8154793300380577,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "Autre",
+  "label": "Dernière activité",
+  "coef": 0.9497483171672146,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "Page visitée",
+  "label": "Dernière activité",
+  "coef": -0.033455230589991045,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "SMS reçu",
+  "label": "Dernière activité",
+  "coef": 1.916247921033315,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "last_activity",
+  "kind": "categorical",
+  "level": "Non renseigné",
+  "label": "Dernière activité",
+  "coef": -1.1175294591414449,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "occupation",
+  "kind": "categorical",
+  "level": "Autre",
+  "label": "Situation professionnelle",
+  "coef": 0.6583807105230334,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "occupation",
+  "kind": "categorical",
+  "level": "Étudiant",
+  "label": "Situation professionnelle",
+  "coef": -0.42974368350207287,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "occupation",
+  "kind": "categorical",
+  "level": "Sans emploi",
+  "label": "Situation professionnelle",
+  "coef": -0.2924404543337632,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "occupation",
+  "kind": "categorical",
+  "level": "Non renseigné",
+  "label": "Situation professionnelle",
+  "coef": -1.5218102151636161,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "occupation",
+  "kind": "categorical",
+  "level": "Professionnel en poste",
+  "label": "Situation professionnelle",
+  "coef": 2.2105339168465954,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "specialization",
+  "kind": "categorical",
+  "level": "Finance",
+  "label": "Spécialisation visée",
+  "coef": 0.43090410934586243,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "specialization",
+  "kind": "categorical",
+  "level": "Management",
+  "label": "Spécialisation visée",
+  "coef": 0.3092137099173116,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "specialization",
+  "kind": "categorical",
+  "level": "Marketing & digital",
+  "label": "Spécialisation visée",
+  "coef": 0.3183105843315334,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "specialization",
+  "kind": "categorical",
+  "level": "Autre",
+  "label": "Spécialisation visée",
+  "coef": 0.16507196762647672,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "specialization",
+  "kind": "categorical",
+  "level": "Tech & opérations",
+  "label": "Spécialisation visée",
+  "coef": 0.2560934525118511,
+  "mean": null,
+  "scale": null
+ },
+ {
+  "feature": "specialization",
+  "kind": "categorical",
+  "level": "Non renseigné",
+  "label": "Spécialisation visée",
+  "coef": -0.8546735493628587,
+  "mean": null,
+  "scale": null
+ }
+]

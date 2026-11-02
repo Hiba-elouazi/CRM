@@ -8,6 +8,23 @@
 
 ![Fiche lead dans EspoCRM](docs/screenshots/espocrm_lead_detail.png)
 
+## Supports de présentation
+
+| Support | Fichier | Comment l'ouvrir |
+|---|---|---|
+| **Diapositives (16)** | [`presentation/Equipe12_Lead_scoring_IA.pdf`](presentation/Equipe12_Lead_scoring_IA.pdf) | GitHub l'affiche directement |
+| Diapositives (HTML) | [`presentation/presentation.html`](presentation/presentation.html) | télécharger le dossier `presentation/`, ouvrir dans un navigateur |
+| **Notes de l'orateur** | [`presentation/notes_orateur.md`](presentation/notes_orateur.md) | ce qu'il faut dire sur chaque diapositive, avec le minutage |
+| **Tableau de bord interactif** | [`dashboard/tableau_de_bord.html`](dashboard/tableau_de_bord.html) | un seul fichier, fonctionne hors ligne : télécharger puis ouvrir |
+| Données du tableau de bord | [`dashboard/data/`](dashboard/data) | 9 fichiers JSON générés depuis `models/metrics.json` |
+
+<p><img src="docs/screenshots/slides_cover.png" width="49%" alt="Couverture des diapositives"> <img src="docs/screenshots/dashboard.png" width="49%" alt="Tableau de bord : indicateurs, courbe de gains, conversion par segment"></p>
+
+Le tableau de bord contient les indicateurs clés, la courbe de gains, la conversion par segment, la comparaison des
+modèles (dont le piège de la fuite), les courbes ROC, l'importance des variables, un **simulateur** de score et un
+échantillon de leads scorés. Régénération : `python dashboard/build_dashboard.py` et
+`python presentation/build_presentation.py --pdf` (après `python src/train.py`).
+
 ## Le problème
 
 Une école de formation reçoit des centaines de leads (Google Ads, SEO, chat, recommandations, formulaires).
@@ -93,6 +110,8 @@ models/                    modèle entraîné + metrics.json
 reports/figures/           graphiques
 docs/screenshots/          captures d'EspoCRM et de la démo
 docker-compose.yml         EspoCRM + MariaDB + démon + API
+presentation/              diapositives (PDF, HTML, sources), notes de l'orateur, script d'export
+dashboard/                 tableau de bord hors ligne, ses données et son script de construction
 ```
 
 ## Lancer le projet

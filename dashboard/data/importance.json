@@ -1,0 +1,57 @@
+[
+ {
+  "feature": "time_on_site_min",
+  "label": "Temps passé sur le site",
+  "importance": 1.1445
+ },
+ {
+  "feature": "last_activity",
+  "label": "Dernière activité",
+  "importance": 0.7699
+ },
+ {
+  "feature": "occupation",
+  "label": "Situation professionnelle",
+  "importance": 0.7433
+ },
+ {
+  "feature": "lead_origin",
+  "label": "Origine du lead",
+  "importance": 0.4158
+ },
+ {
+  "feature": "specialization",
+  "label": "Spécialisation visée",
+  "importance": 0.4094
+ },
+ {
+  "feature": "pages_per_visit",
+  "label": "Pages vues par visite",
+  "importance": 0.2773
+ },
+ {
+  "feature": "visits",
+  "label": "Nombre de visites",
+  "importance": 0.2475
+ },
+ {
+  "feature": "do_not_email",
+  "label": "Refus des e-mails",
+  "importance": 0.2009
+ },
+ {
+  "feature": "lead_source",
+  "label": "Source d'acquisition",
+  "importance": 0.1117
+ },
+ {
+  "feature": "free_copy_requested",
+  "label": "Guide gratuit téléchargé",
+  "importance": 0.0611
+ },
+ {
+  "feature": "country_known",
+  "label": "Pays renseigné",
+  "importance": 0.0294
+ }
+]

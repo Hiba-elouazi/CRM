@@ -1,0 +1,142 @@
+[
+ {
+  "bucket": "0-4",
+  "from": 0,
+  "total": 516,
+  "converted": 17,
+  "not_converted": 499
+ },
+ {
+  "bucket": "5-9",
+  "from": 5,
+  "total": 339,
+  "converted": 29,
+  "not_converted": 310
+ },
+ {
+  "bucket": "10-14",
+  "from": 10,
+  "total": 111,
+  "converted": 20,
+  "not_converted": 91
+ },
+ {
+  "bucket": "15-19",
+  "from": 15,
+  "total": 104,
+  "converted": 21,
+  "not_converted": 83
+ },
+ {
+  "bucket": "20-24",
+  "from": 20,
+  "total": 76,
+  "converted": 14,
+  "not_converted": 62
+ },
+ {
+  "bucket": "25-29",
+  "from": 25,
+  "total": 38,
+  "converted": 13,
+  "not_converted": 25
+ },
+ {
+  "bucket": "30-34",
+  "from": 30,
+  "total": 45,
+  "converted": 14,
+  "not_converted": 31
+ },
+ {
+  "bucket": "35-39",
+  "from": 35,
+  "total": 91,
+  "converted": 35,
+  "not_converted": 56
+ },
+ {
+  "bucket": "40-44",
+  "from": 40,
+  "total": 47,
+  "converted": 22,
+  "not_converted": 25
+ },
+ {
+  "bucket": "45-49",
+  "from": 45,
+  "total": 34,
+  "converted": 10,
+  "not_converted": 24
+ },
+ {
+  "bucket": "50-54",
+  "from": 50,
+  "total": 46,
+  "converted": 22,
+  "not_converted": 24
+ },
+ {
+  "bucket": "55-59",
+  "from": 55,
+  "total": 61,
+  "converted": 39,
+  "not_converted": 22
+ },
+ {
+  "bucket": "60-64",
+  "from": 60,
+  "total": 49,
+  "converted": 27,
+  "not_converted": 22
+ },
+ {
+  "bucket": "65-69",
+  "from": 65,
+  "total": 96,
+  "converted": 71,
+  "not_converted": 25
+ },
+ {
+  "bucket": "70-74",
+  "from": 70,
+  "total": 81,
+  "converted": 54,
+  "not_converted": 27
+ },
+ {
+  "bucket": "75-79",
+  "from": 75,
+  "total": 77,
+  "converted": 56,
+  "not_converted": 21
+ },
+ {
+  "bucket": "80-84",
+  "from": 80,
+  "total": 110,
+  "converted": 83,
+  "not_converted": 27
+ },
+ {
+  "bucket": "85-89",
+  "from": 85,
+  "total": 92,
+  "converted": 79,
+  "not_converted": 13
+ },
+ {
+  "bucket": "90-94",
+  "from": 90,
+  "total": 71,
+  "converted": 55,
+  "not_converted": 16
+ },
+ {
+  "bucket": "95-100",
+  "from": 95,
+  "total": 226,
+  "converted": 209,
+  "not_converted": 17
+ }
+]

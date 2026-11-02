@@ -1,0 +1,20 @@
+[
+ {
+  "n_leads": 9240,
+  "n_test": 2310,
+  "base_conv_rate": 38.5,
+  "test_auc": 0.8889,
+  "hot_conv_rate": 81.6,
+  "hot_lift": 2.12,
+  "top30_conv_rate": 81.5,
+  "top30_share_conversions": 63.5,
+  "daily_leads": 100,
+  "daily_calls": 50,
+  "per_day_fifo": 19.2,
+  "per_day_model": 33.9,
+  "gain_pct": 76.1,
+  "leak_auc": 0.976,
+  "leak_accuracy": 0.9303,
+  "lr_auc": 0.8736
+ }
+]
