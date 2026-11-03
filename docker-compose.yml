@@ -20,7 +20,7 @@ services:
       retries: 10
 
   espocrm:
-    image: espocrm/espocrm:latest
+    image: espocrm/espocrm:9.2.7-apache   # version fixée (testée) : « latest » passerait à la 10.x
     container_name: espocrm
     environment:
       ESPOCRM_DATABASE_PLATFORM: Mysql
@@ -32,7 +32,6 @@ services:
       ESPOCRM_SITE_URL: "http://localhost:8080"
       ESPOCRM_CONFIG_LANGUAGE: fr_FR
       ESPOCRM_CONFIG_TIME_ZONE: Africa/Casablanca
-      ESPOCRM_CONFIG_DEFAULT_CURRENCY: MAD
     volumes:
       - espocrm:/var/www/html
     ports:
@@ -44,7 +43,7 @@ services:
 
   # Exécute les tâches planifiées d'EspoCRM (dont l'envoi des webhooks)
   espocrm-daemon:
-    image: espocrm/espocrm:latest
+    image: espocrm/espocrm:9.2.7-apache   # version fixée (testée) : « latest » passerait à la 10.x
     container_name: espocrm-daemon
     volumes:
       - espocrm:/var/www/html

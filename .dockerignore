@@ -1,0 +1,10 @@
+.env
+.git
+data/
+notebooks/
+presentation/
+dashboard/
+reports/
+docs/
+tests/
+__pycache__/
