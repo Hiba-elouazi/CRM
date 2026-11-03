@@ -110,11 +110,11 @@
   </div>
 
   <h2 id="trust">Peut-on croire ces chiffres ?</h2>
-  <div class="callout">Le piège de ce jeu de données : les colonnes <b>Tags</b> et <b>Lead Quality</b> sont remplies par les commerciaux <em>après</em> l'appel. Un modèle qui les utilise atteint <b data-draw="kpi" data-fmt="dec3" data-source="kpis" data-field="leak_auc" data-row="0">—</b> d'AUC et <b data-draw="kpi" data-fmt="pct1" data-source="kpis" data-field="leak_accuracy" data-row="0">—</b> d'exactitude, mais il est inutilisable : au moment de décider qui appeler, ces colonnes sont vides. Nous les avons exclues.</div>
+  <div class="callout">Le piège de ce jeu de données : les colonnes <b>Tags</b> et <b>Lead Quality</b> sont remplies par les commerciaux <em>après</em> l'appel. Un modèle qui les utilise atteint <b data-draw="kpi" data-fmt="dec3" data-source="kpis" data-field="leak_auc" data-row="0">—</b> d'AUC et <b data-draw="kpi" data-fmt="pct1" data-source="kpis" data-field="leak_accuracy" data-row="0">—</b> d'exactitude, mais il est inutilisable : au moment de décider qui appeler, ces colonnes sont vides. Nous les avons exclues. <b>Deuxième piège, plus subtil :</b> la colonne <b>Last Activity</b> est la dernière activité connue au moment de l'export, souvent une action du commercial (« SMS envoyé » : 63 % de conversion). Avec elle, l'AUC monte à <b data-draw="kpi" data-fmt="dec3" data-source="kpis" data-field="la_auc" data-row="0">—</b> ; nous l'avons aussi exclue. Notre <b data-draw="kpi" data-fmt="dec3" data-source="kpis" data-field="test_auc" data-row="0">—</b> est mesuré uniquement avec ce qu'on sait avant d'appeler.</div>
   <div class="grid">
     <div class="card" id="card-models">
       <h3>Baselines, modèles et fuite de données</h3>
-      <p class="note">AUC sur 2 310 leads de test. Hachuré : modèle qui triche avec les colonnes post-appel.</p>
+      <p class="note">AUC sur 2 310 leads de test. Hachuré : modèles qui trichent avec des colonnes remplies après l'appel.</p>
       <div class="chart" data-draw="models" data-source="models"></div>
     </div>
     <div class="card" id="card-roc">
@@ -151,7 +151,6 @@
       <label class="ctl sel"><span>Situation professionnelle</span><select data-draw="simsel" data-feature="occupation" data-source="simulator"></select></label>
       <label class="ctl sel"><span>Source d'acquisition</span><select data-draw="simsel" data-feature="lead_source" data-source="simulator"></select></label>
       <label class="ctl sel"><span>Origine du lead</span><select data-draw="simsel" data-feature="lead_origin" data-source="simulator"></select></label>
-      <label class="ctl sel"><span>Dernière activité</span><select data-draw="simsel" data-feature="last_activity" data-source="simulator"></select></label>
       <label class="ctl sel"><span>Spécialisation visée</span><select data-draw="simsel" data-feature="specialization" data-source="simulator"></select></label>
       <div class="checks"><label><input type="checkbox" data-bin="free_copy_requested"> Guide gratuit téléchargé</label><label><input type="checkbox" data-bin="do_not_email"> Refuse les e-mails</label><label><input type="checkbox" data-bin="country_known" checked> Pays renseigné</label></div>
     </div>
@@ -301,7 +300,7 @@ dash.draw('models', (el) => {
     lines.forEach((t, i) => d3.select(this).append('tspan').attr('x', cx).attr('dy', i ? '1.2em' : 0).text(t));
   });
   const tip = LS.tip(el);
-  bars.on('pointerenter pointermove', (ev, d) => tip.show(ev, [d.model, `AUC test : ${LS.f.dec3(d.test_auc)}`, d.cv_auc == null ? (d.kind === 'fuite' ? 'Utilise des colonnes remplies après l’appel' : 'Référence sans apprentissage') : `AUC validation croisée : ${LS.f.dec3(d.cv_auc)}`])).on('pointerleave', () => tip.hide());
+  bars.on('pointerenter pointermove', (ev, d) => tip.show(ev, [d.model, `AUC test : ${LS.f.dec3(d.test_auc)}`, d.cv_auc == null ? (d.kind === 'fuite' ? 'Utilise des colonnes remplies après l’appel (exclues)' : 'Référence sans apprentissage') : `AUC validation croisée : ${LS.f.dec3(d.cv_auc)}`])).on('pointerleave', () => tip.hide());
 });
 </script>
 
@@ -383,11 +382,11 @@ dash.draw('hist', (el) => {
 // Simulateur (modèle logistique exporté)
 (() => {
   const L = window.LS;
-  L.sim = L.sim || { occupation: 'Sans emploi', lead_source: 'Google Ads / SEA', lead_origin: 'Formulaire landing page', last_activity: 'E-mail ouvert', specialization: 'Finance' };
+  L.sim = L.sim || { occupation: 'Sans emploi', lead_source: 'Google Ads / SEA', lead_origin: 'Formulaire landing page', specialization: 'Finance' };
   const PRESETS = {
-    hot: { num: { time_on_site_min: 27, visits: 6, pages_per_visit: 4 }, cat: { occupation: 'Professionnel en poste', lead_source: 'Recommandation', lead_origin: 'Formulaire landing page', last_activity: 'SMS reçu', specialization: 'Marketing & digital' }, bin: { free_copy_requested: false, do_not_email: false, country_known: true } },
-    warm: { num: { time_on_site_min: 15, visits: 3, pages_per_visit: 2.5 }, cat: { occupation: 'Sans emploi', lead_source: 'Google Ads / SEA', lead_origin: 'Formulaire landing page', last_activity: 'E-mail ouvert', specialization: 'Finance' }, bin: { free_copy_requested: true, do_not_email: false, country_known: true } },
-    cold: { num: { time_on_site_min: 1.5, visits: 1, pages_per_visit: 1 }, cat: { occupation: 'Non renseigné', lead_source: 'Chat en ligne', lead_origin: 'API / site web', last_activity: 'Conversation chat', specialization: 'Non renseigné' }, bin: { free_copy_requested: false, do_not_email: false, country_known: false } },
+    hot: { num: { time_on_site_min: 27, visits: 6, pages_per_visit: 4 }, cat: { occupation: 'Professionnel en poste', lead_source: 'Recommandation', lead_origin: 'Formulaire landing page', specialization: 'Marketing & digital' }, bin: { free_copy_requested: false, do_not_email: false, country_known: true } },
+    warm: { num: { time_on_site_min: 15, visits: 3, pages_per_visit: 2.5 }, cat: { occupation: 'Sans emploi', lead_source: 'Google Ads / SEA', lead_origin: 'Formulaire landing page', specialization: 'Finance' }, bin: { free_copy_requested: true, do_not_email: false, country_known: true } },
+    cold: { num: { time_on_site_min: 1.5, visits: 1, pages_per_visit: 1 }, cat: { occupation: 'Non renseigné', lead_source: 'Chat en ligne', lead_origin: 'API / site web', specialization: 'Non renseigné' }, bin: { free_copy_requested: false, do_not_email: false, country_known: false } },
   };
   const redraw = () => { dash.draw('simval'); dash.draw('simout'); };
   document.querySelectorAll('.ls input[data-num], .ls input[data-bin]').forEach((i) => i.addEventListener('input', redraw));

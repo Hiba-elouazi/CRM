@@ -146,13 +146,16 @@ def main() -> None:
                           "cv_auc_std": None, "test_auc": 0.5})
     metrics["model_comparison"] = comparison
 
-    # ---- 2. Piège de la fuite de données -------------------------------------
+    # ---- 2. Piège de la fuite de données (deux niveaux) ----------------------
+    # Niveau 1 (flagrant) : Tags et Lead Quality, saisies par le commercial après l'appel.
+    # Niveau 2 (subtil)   : Last Activity = dernière activité à la date d'export, souvent une action
+    #                       du commercial (SMS envoyé, appel, injoignable). Exclue du modèle de production.
     leaky_cols = ["Tags", "Lead Quality"]
     Xl = X.copy()
     for c in leaky_cols:
         Xl[c] = raw[c].fillna("Unknown").astype(str)
     Xl_tr, Xl_te = Xl.loc[X_tr.index], Xl.loc[X_te.index]
-    leaky = Pipeline([("pre", preprocessor(CATEGORICAL + leaky_cols)),
+    leaky = Pipeline([("pre", preprocessor(CATEGORICAL + ["last_activity"] + leaky_cols)),
                       ("model", make_models()["LightGBM"])]).fit(Xl_tr, y_tr)  # sans contrainte (colonnes différentes)
     pl = leaky.predict_proba(Xl_te)[:, 1]
     metrics["leakage"] = {
@@ -162,6 +165,21 @@ def main() -> None:
         "explanation": "Tags et Lead Quality sont saisis par les commerciaux APRÈS l'appel "
                        "(ex. 'Closed by Horizzon' = 99 % de conversion). Inutilisables pour décider qui appeler."}
     print("Avec fuite :", metrics["leakage"]["auc_with_leakage"])
+
+    la = Pipeline([("pre", preprocessor(CATEGORICAL + ["last_activity"])),
+                   ("model", make_models()["LightGBM"])]).fit(X_tr, y_tr)
+    p_la = la.predict_proba(X_te)[:, 1]
+    conv_by_act = (pd.DataFrame({"a": X["last_activity"], "y": y}).groupby("a")["y"]
+                   .agg(["mean", "size"]).sort_values("mean", ascending=False))
+    metrics["leakage_last_activity"] = {
+        "column": "Last Activity",
+        "auc_with_last_activity": round(roc_auc_score(y_te, p_la), 4),
+        "conversion_by_activity": [{"activity": fr(a), "conv_rate": round(100 * r["mean"], 1), "n": int(r["size"])}
+                                   for a, r in conv_by_act.iterrows()],
+        "explanation": "Last Activity est la dernière activité connue à la date d'export : souvent une action "
+                       "du commercial (« SMS envoyé » = 63 % de conversion, appel passé, injoignable). "
+                       "Elle gonfle l'AUC mais n'est pas connue au moment de décider qui appeler."}
+    print("Avec dernière activité :", metrics["leakage_last_activity"]["auc_with_last_activity"])
 
     # ---- 3. Modèle de production ----------------------------------------------
     best_name = "LightGBM"
@@ -339,12 +357,13 @@ def make_figures(metrics, roc, y, p, scores, imp) -> None:
 
     # Fuite
     comp = {m["model"]: m["test_auc"] for m in metrics["model_comparison"]}
-    labels = ["Sans scoring", "Règle simple", "Logistique", "LightGBM", "Avec fuite\n(Tags)"]
+    labels = ["Sans scoring", "Règle simple", "Logistique", "LightGBM", "Fuite niv. 2\n(dern. activité)",
+              "Fuite niv. 1\n(Tags)"]
     vals = [0.5, comp["Règle simple (temps sur le site)"], comp["Régression logistique"], comp["LightGBM"],
-            metrics["leakage"]["auc_with_leakage"]]
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    bars = ax.bar(labels, vals, color=[GREY, GREY, AQUA, BLUE, "#d9d8d3"], width=0.55,
-                  edgecolor=["none"] * 4 + [GREY], hatch=[None] * 4 + ["//"])
+            metrics["leakage_last_activity"]["auc_with_last_activity"], metrics["leakage"]["auc_with_leakage"]]
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    bars = ax.bar(labels, vals, color=[GREY, GREY, AQUA, BLUE, "#d9d8d3", "#d9d8d3"], width=0.55,
+                  edgecolor=["none"] * 4 + [GREY, GREY], hatch=[None] * 4 + ["//", "//"])
     for v, bar in zip(vals, bars):
         ax.text(bar.get_x() + bar.get_width() / 2, v + 0.01, f"{v:.3f}", ha="center", fontsize=9)
     ax.set(ylim=(0.4, 1.05), ylabel="AUC (test)", title="Performance : baselines, modèles et piège de la fuite")

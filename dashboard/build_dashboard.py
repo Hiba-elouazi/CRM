@@ -27,12 +27,15 @@ def build_datasets() -> dict[str, list[dict]]:
              "daily_leads": cs["daily_leads"], "daily_calls": cs["daily_calls"],
              "per_day_fifo": cs["conversions_per_day_fifo"], "per_day_model": cs["conversions_per_day_model"],
              "gain_pct": cs["gain_pct"], "leak_auc": m["leakage"]["auc_with_leakage"],
-             "leak_accuracy": m["leakage"]["accuracy_with_leakage"], "lr_auc": m["simulator"]["test_auc"]}]
+             "leak_accuracy": m["leakage"]["accuracy_with_leakage"],
+             "la_auc": m["leakage_last_activity"]["auc_with_last_activity"], "lr_auc": m["simulator"]["test_auc"]}]
     short = {"Sans scoring (ordre d'arrivée)": "Ordre d'arrivée", "Règle simple (temps sur le site)": "Règle simple",
              "Régression logistique": "Logistique", "Random Forest": "Random Forest", "LightGBM": "LightGBM"}
     models = [{"model": short[c["model"]],
                "kind": "baseline" if c["cv_auc_mean"] is None else ("retenu" if c["model"] == "LightGBM" else "modèle"),
                "cv_auc": c["cv_auc_mean"], "test_auc": c["test_auc"]} for c in m["model_comparison"]]
+    models.append({"model": "Avec dernière activité", "kind": "fuite", "cv_auc": None,
+                   "test_auc": m["leakage_last_activity"]["auc_with_last_activity"]})
     models.append({"model": "Avec fuite (Tags)", "kind": "fuite", "cv_auc": None,
                    "test_auc": m["leakage"]["auc_with_leakage"]})
     gains = [{"pct_leads": 0, "pct_conversions": 0.0, "conv_rate_contacted": None, "decile_conv_rate": None}] + m["gains"]

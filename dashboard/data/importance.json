@@ -2,56 +2,51 @@
  {
   "feature": "time_on_site_min",
   "label": "Temps passé sur le site",
-  "importance": 1.1445
- },
- {
-  "feature": "last_activity",
-  "label": "Dernière activité",
-  "importance": 0.7699
+  "importance": 1.1124
  },
  {
   "feature": "occupation",
   "label": "Situation professionnelle",
-  "importance": 0.7433
+  "importance": 0.7506
  },
  {
   "feature": "lead_origin",
   "label": "Origine du lead",
-  "importance": 0.4158
+  "importance": 0.4157
  },
  {
   "feature": "specialization",
   "label": "Spécialisation visée",
-  "importance": 0.4094
- },
- {
-  "feature": "pages_per_visit",
-  "label": "Pages vues par visite",
-  "importance": 0.2773
+  "importance": 0.3892
  },
  {
   "feature": "visits",
   "label": "Nombre de visites",
-  "importance": 0.2475
+  "importance": 0.232
  },
  {
   "feature": "do_not_email",
   "label": "Refus des e-mails",
-  "importance": 0.2009
+  "importance": 0.219
+ },
+ {
+  "feature": "pages_per_visit",
+  "label": "Pages vues par visite",
+  "importance": 0.1971
  },
  {
   "feature": "lead_source",
   "label": "Source d'acquisition",
-  "importance": 0.1117
+  "importance": 0.1269
  },
  {
   "feature": "free_copy_requested",
   "label": "Guide gratuit téléchargé",
-  "importance": 0.0611
+  "importance": 0.064
  },
  {
   "feature": "country_known",
   "label": "Pays renseigné",
-  "importance": 0.0294
+  "importance": 0.0417
  }
 ]

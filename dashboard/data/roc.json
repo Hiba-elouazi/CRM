@@ -6,293 +6,293 @@
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.001,
-  "tpr": 0.052
+  "fpr": 0.003,
+  "tpr": 0.033
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.004,
-  "tpr": 0.133
+  "fpr": 0.006,
+  "tpr": 0.121
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.008,
-  "tpr": 0.172
+  "fpr": 0.009,
+  "tpr": 0.178
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.012,
-  "tpr": 0.192
+  "fpr": 0.013,
+  "tpr": 0.225
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.015,
-  "tpr": 0.245
+  "fpr": 0.018,
+  "tpr": 0.256
  },
  {
   "model": "Régression logistique",
   "fpr": 0.021,
+  "tpr": 0.275
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.026,
   "tpr": 0.293
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.023,
-  "tpr": 0.327
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.029,
-  "tpr": 0.349
- },
- {
-  "model": "Régression logistique",
   "fpr": 0.032,
-  "tpr": 0.378
+  "tpr": 0.337
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.037,
-  "tpr": 0.402
+  "fpr": 0.039,
+  "tpr": 0.364
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.042,
-  "tpr": 0.424
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.048,
-  "tpr": 0.444
+  "fpr": 0.044,
+  "tpr": 0.391
  },
  {
   "model": "Régression logistique",
   "fpr": 0.053,
-  "tpr": 0.469
+  "tpr": 0.415
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.057,
-  "tpr": 0.488
+  "fpr": 0.058,
+  "tpr": 0.437
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.064,
-  "tpr": 0.506
+  "fpr": 0.063,
+  "tpr": 0.455
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.068,
+  "fpr": 0.069,
+  "tpr": 0.472
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.073,
+  "tpr": 0.492
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.077,
   "tpr": 0.521
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.073,
-  "tpr": 0.545
+  "fpr": 0.082,
+  "tpr": 0.53
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.08,
-  "tpr": 0.554
+  "fpr": 0.085,
+  "tpr": 0.542
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.083,
-  "tpr": 0.569
+  "fpr": 0.089,
+  "tpr": 0.549
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.09,
-  "tpr": 0.581
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.096,
-  "tpr": 0.592
+  "fpr": 0.094,
+  "tpr": 0.556
  },
  {
   "model": "Régression logistique",
   "fpr": 0.102,
-  "tpr": 0.604
+  "tpr": 0.566
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.114,
-  "tpr": 0.646
+  "fpr": 0.108,
+  "tpr": 0.594
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.12,
-  "tpr": 0.667
+  "fpr": 0.112,
+  "tpr": 0.607
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.119,
+  "tpr": 0.624
  },
  {
   "model": "Régression logistique",
   "fpr": 0.125,
+  "tpr": 0.636
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.132,
+  "tpr": 0.651
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.137,
+  "tpr": 0.66
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.144,
   "tpr": 0.681
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.129,
+  "fpr": 0.156,
   "tpr": 0.694
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.136,
-  "tpr": 0.704
+  "fpr": 0.16,
+  "tpr": 0.71
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.143,
-  "tpr": 0.715
+  "fpr": 0.175,
+  "tpr": 0.718
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.149,
+  "fpr": 0.195,
   "tpr": 0.724
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.156,
-  "tpr": 0.734
+  "fpr": 0.202,
+  "tpr": 0.735
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.165,
-  "tpr": 0.748
+  "fpr": 0.213,
+  "tpr": 0.746
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.173,
-  "tpr": 0.76
+  "fpr": 0.227,
+  "tpr": 0.753
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.18,
+  "fpr": 0.24,
+  "tpr": 0.764
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.249,
   "tpr": 0.77
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.194,
-  "tpr": 0.778
+  "fpr": 0.264,
+  "tpr": 0.78
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.199,
+  "fpr": 0.274,
   "tpr": 0.792
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.207,
-  "tpr": 0.802
+  "fpr": 0.341,
+  "tpr": 0.863
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.216,
-  "tpr": 0.81
+  "fpr": 0.353,
+  "tpr": 0.872
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.225,
-  "tpr": 0.819
+  "fpr": 0.361,
+  "tpr": 0.876
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.239,
-  "tpr": 0.834
+  "fpr": 0.377,
+  "tpr": 0.883
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.275,
-  "tpr": 0.878
+  "fpr": 0.389,
+  "tpr": 0.889
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.292,
-  "tpr": 0.884
+  "fpr": 0.416,
+  "tpr": 0.894
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.308,
-  "tpr": 0.893
+  "fpr": 0.432,
+  "tpr": 0.902
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.325,
-  "tpr": 0.901
+  "fpr": 0.451,
+  "tpr": 0.911
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.334,
-  "tpr": 0.908
+  "fpr": 0.469,
+  "tpr": 0.918
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.354,
-  "tpr": 0.915
+  "fpr": 0.479,
+  "tpr": 0.924
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.375,
-  "tpr": 0.92
+  "fpr": 0.517,
+  "tpr": 0.934
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.401,
-  "tpr": 0.926
+  "fpr": 0.546,
+  "tpr": 0.94
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.431,
-  "tpr": 0.936
+  "fpr": 0.568,
+  "tpr": 0.948
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.459,
-  "tpr": 0.942
+  "fpr": 0.728,
+  "tpr": 0.97
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.534,
-  "tpr": 0.949
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.565,
-  "tpr": 0.955
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.623,
-  "tpr": 0.962
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.643,
-  "tpr": 0.966
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.681,
-  "tpr": 0.971
- },
- {
-  "model": "Régression logistique",
-  "fpr": 0.706,
+  "fpr": 0.777,
   "tpr": 0.976
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.73,
-  "tpr": 0.983
+  "fpr": 0.823,
+  "tpr": 0.98
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.75,
-  "tpr": 0.99
+  "fpr": 0.844,
+  "tpr": 0.985
  },
  {
   "model": "Régression logistique",
-  "fpr": 0.876,
-  "tpr": 0.998
+  "fpr": 0.882,
+  "tpr": 0.989
+ },
+ {
+  "model": "Régression logistique",
+  "fpr": 0.945,
+  "tpr": 0.993
  },
  {
   "model": "Régression logistique",
@@ -306,293 +306,293 @@
  },
  {
   "model": "Random Forest",
-  "fpr": 0.0,
-  "tpr": 0.06
+  "fpr": 0.002,
+  "tpr": 0.048
  },
  {
   "model": "Random Forest",
   "fpr": 0.004,
-  "tpr": 0.093
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.006,
-  "tpr": 0.143
+  "tpr": 0.127
  },
  {
   "model": "Random Forest",
   "fpr": 0.008,
-  "tpr": 0.222
+  "tpr": 0.199
  },
  {
   "model": "Random Forest",
   "fpr": 0.011,
-  "tpr": 0.235
+  "tpr": 0.237
  },
  {
   "model": "Random Forest",
   "fpr": 0.017,
-  "tpr": 0.301
+  "tpr": 0.276
  },
  {
   "model": "Random Forest",
-  "fpr": 0.021,
-  "tpr": 0.319
+  "fpr": 0.023,
+  "tpr": 0.296
  },
  {
   "model": "Random Forest",
   "fpr": 0.027,
-  "tpr": 0.346
+  "tpr": 0.318
  },
  {
   "model": "Random Forest",
-  "fpr": 0.031,
-  "tpr": 0.369
+  "fpr": 0.032,
+  "tpr": 0.335
  },
  {
   "model": "Random Forest",
-  "fpr": 0.035,
-  "tpr": 0.396
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.038,
-  "tpr": 0.416
+  "fpr": 0.037,
+  "tpr": 0.356
  },
  {
   "model": "Random Forest",
   "fpr": 0.044,
-  "tpr": 0.438
+  "tpr": 0.373
  },
  {
   "model": "Random Forest",
-  "fpr": 0.05,
-  "tpr": 0.463
+  "fpr": 0.049,
+  "tpr": 0.416
  },
  {
   "model": "Random Forest",
-  "fpr": 0.056,
-  "tpr": 0.488
+  "fpr": 0.054,
+  "tpr": 0.44
  },
  {
   "model": "Random Forest",
-  "fpr": 0.061,
-  "tpr": 0.513
+  "fpr": 0.058,
+  "tpr": 0.457
  },
  {
   "model": "Random Forest",
-  "fpr": 0.068,
-  "tpr": 0.535
+  "fpr": 0.062,
+  "tpr": 0.487
  },
  {
   "model": "Random Forest",
-  "fpr": 0.073,
-  "tpr": 0.561
+  "fpr": 0.066,
+  "tpr": 0.516
  },
  {
   "model": "Random Forest",
-  "fpr": 0.078,
-  "tpr": 0.574
+  "fpr": 0.07,
+  "tpr": 0.54
  },
  {
   "model": "Random Forest",
-  "fpr": 0.088,
-  "tpr": 0.626
+  "fpr": 0.075,
+  "tpr": 0.562
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.081,
+  "tpr": 0.579
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.085,
+  "tpr": 0.596
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.089,
+  "tpr": 0.609
  },
  {
   "model": "Random Forest",
   "fpr": 0.092,
-  "tpr": 0.647
+  "tpr": 0.618
  },
  {
   "model": "Random Forest",
-  "fpr": 0.098,
-  "tpr": 0.657
+  "fpr": 0.099,
+  "tpr": 0.629
  },
  {
   "model": "Random Forest",
-  "fpr": 0.104,
-  "tpr": 0.673
+  "fpr": 0.11,
+  "tpr": 0.646
  },
  {
   "model": "Random Forest",
-  "fpr": 0.107,
-  "tpr": 0.684
+  "fpr": 0.118,
+  "tpr": 0.656
  },
  {
   "model": "Random Forest",
-  "fpr": 0.123,
-  "tpr": 0.703
+  "fpr": 0.124,
+  "tpr": 0.666
  },
  {
   "model": "Random Forest",
-  "fpr": 0.128,
-  "tpr": 0.717
+  "fpr": 0.129,
+  "tpr": 0.676
  },
  {
   "model": "Random Forest",
-  "fpr": 0.132,
-  "tpr": 0.73
+  "fpr": 0.135,
+  "tpr": 0.694
  },
  {
   "model": "Random Forest",
-  "fpr": 0.139,
-  "tpr": 0.742
+  "fpr": 0.142,
+  "tpr": 0.702
  },
  {
   "model": "Random Forest",
-  "fpr": 0.143,
-  "tpr": 0.756
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.153,
-  "tpr": 0.78
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.158,
-  "tpr": 0.785
+  "fpr": 0.154,
+  "tpr": 0.715
  },
  {
   "model": "Random Forest",
   "fpr": 0.166,
-  "tpr": 0.791
+  "tpr": 0.722
  },
  {
   "model": "Random Forest",
-  "fpr": 0.17,
-  "tpr": 0.798
+  "fpr": 0.171,
+  "tpr": 0.734
  },
  {
   "model": "Random Forest",
-  "fpr": 0.18,
-  "tpr": 0.804
+  "fpr": 0.177,
+  "tpr": 0.747
  },
  {
   "model": "Random Forest",
   "fpr": 0.187,
-  "tpr": 0.812
+  "tpr": 0.756
  },
  {
   "model": "Random Forest",
-  "fpr": 0.199,
-  "tpr": 0.818
+  "fpr": 0.194,
+  "tpr": 0.765
  },
  {
   "model": "Random Forest",
-  "fpr": 0.226,
-  "tpr": 0.851
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.236,
-  "tpr": 0.86
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.252,
-  "tpr": 0.867
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.262,
-  "tpr": 0.876
+  "fpr": 0.258,
+  "tpr": 0.842
  },
  {
   "model": "Random Forest",
   "fpr": 0.273,
-  "tpr": 0.885
+  "tpr": 0.852
  },
  {
   "model": "Random Forest",
-  "fpr": 0.284,
-  "tpr": 0.893
+  "fpr": 0.282,
+  "tpr": 0.861
  },
  {
   "model": "Random Forest",
-  "fpr": 0.293,
-  "tpr": 0.9
+  "fpr": 0.298,
+  "tpr": 0.866
  },
  {
   "model": "Random Forest",
-  "fpr": 0.309,
+  "fpr": 0.312,
+  "tpr": 0.875
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.325,
+  "tpr": 0.883
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.354,
+  "tpr": 0.89
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.377,
+  "tpr": 0.896
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.394,
+  "tpr": 0.901
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.411,
   "tpr": 0.907
  },
  {
   "model": "Random Forest",
-  "fpr": 0.326,
-  "tpr": 0.912
+  "fpr": 0.449,
+  "tpr": 0.911
  },
  {
   "model": "Random Forest",
-  "fpr": 0.342,
-  "tpr": 0.918
+  "fpr": 0.461,
+  "tpr": 0.917
  },
  {
   "model": "Random Forest",
-  "fpr": 0.353,
-  "tpr": 0.925
+  "fpr": 0.474,
+  "tpr": 0.924
  },
  {
   "model": "Random Forest",
-  "fpr": 0.373,
-  "tpr": 0.931
+  "fpr": 0.5,
+  "tpr": 0.928
  },
  {
   "model": "Random Forest",
-  "fpr": 0.396,
+  "fpr": 0.518,
   "tpr": 0.936
  },
  {
   "model": "Random Forest",
-  "fpr": 0.436,
-  "tpr": 0.943
+  "fpr": 0.551,
+  "tpr": 0.94
  },
  {
   "model": "Random Forest",
-  "fpr": 0.465,
+  "fpr": 0.561,
+  "tpr": 0.946
+ },
+ {
+  "model": "Random Forest",
+  "fpr": 0.584,
   "tpr": 0.953
  },
  {
   "model": "Random Forest",
-  "fpr": 0.495,
-  "tpr": 0.96
+  "fpr": 0.611,
+  "tpr": 0.957
  },
  {
   "model": "Random Forest",
-  "fpr": 0.543,
-  "tpr": 0.963
+  "fpr": 0.644,
+  "tpr": 0.961
  },
  {
   "model": "Random Forest",
-  "fpr": 0.577,
-  "tpr": 0.969
+  "fpr": 0.827,
+  "tpr": 0.982
  },
  {
   "model": "Random Forest",
-  "fpr": 0.622,
-  "tpr": 0.976
+  "fpr": 0.855,
+  "tpr": 0.985
  },
  {
   "model": "Random Forest",
-  "fpr": 0.699,
-  "tpr": 0.983
+  "fpr": 0.905,
+  "tpr": 0.992
  },
  {
   "model": "Random Forest",
-  "fpr": 0.756,
-  "tpr": 0.988
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.831,
-  "tpr": 0.991
- },
- {
-  "model": "Random Forest",
-  "fpr": 0.885,
-  "tpr": 0.996
+  "fpr": 0.928,
+  "tpr": 0.997
  },
  {
   "model": "Random Forest",
@@ -606,293 +606,293 @@
  },
  {
   "model": "LightGBM",
-  "fpr": 0.001,
-  "tpr": 0.064
- },
- {
-  "model": "LightGBM",
   "fpr": 0.004,
-  "tpr": 0.101
+  "tpr": 0.085
  },
  {
   "model": "LightGBM",
-  "fpr": 0.004,
-  "tpr": 0.145
+  "fpr": 0.006,
+  "tpr": 0.127
  },
  {
   "model": "LightGBM",
-  "fpr": 0.007,
-  "tpr": 0.2
+  "fpr": 0.008,
+  "tpr": 0.227
  },
  {
   "model": "LightGBM",
-  "fpr": 0.011,
-  "tpr": 0.224
+  "fpr": 0.012,
+  "tpr": 0.246
  },
  {
   "model": "LightGBM",
-  "fpr": 0.015,
-  "tpr": 0.262
+  "fpr": 0.018,
+  "tpr": 0.26
  },
  {
   "model": "LightGBM",
-  "fpr": 0.019,
-  "tpr": 0.284
+  "fpr": 0.022,
+  "tpr": 0.279
  },
  {
   "model": "LightGBM",
-  "fpr": 0.025,
-  "tpr": 0.327
+  "fpr": 0.027,
+  "tpr": 0.333
  },
  {
   "model": "LightGBM",
-  "fpr": 0.028,
-  "tpr": 0.351
+  "fpr": 0.033,
+  "tpr": 0.346
  },
  {
   "model": "LightGBM",
-  "fpr": 0.03,
-  "tpr": 0.373
+  "fpr": 0.039,
+  "tpr": 0.372
  },
  {
   "model": "LightGBM",
-  "fpr": 0.035,
-  "tpr": 0.394
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.04,
-  "tpr": 0.418
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.046,
-  "tpr": 0.451
+  "fpr": 0.044,
+  "tpr": 0.422
  },
  {
   "model": "LightGBM",
   "fpr": 0.051,
-  "tpr": 0.478
+  "tpr": 0.451
  },
  {
   "model": "LightGBM",
-  "fpr": 0.056,
-  "tpr": 0.494
+  "fpr": 0.055,
+  "tpr": 0.475
  },
  {
   "model": "LightGBM",
-  "fpr": 0.063,
-  "tpr": 0.513
+  "fpr": 0.061,
+  "tpr": 0.489
  },
  {
   "model": "LightGBM",
-  "fpr": 0.068,
-  "tpr": 0.543
+  "fpr": 0.065,
+  "tpr": 0.51
  },
  {
   "model": "LightGBM",
-  "fpr": 0.075,
-  "tpr": 0.566
+  "fpr": 0.07,
+  "tpr": 0.525
  },
  {
   "model": "LightGBM",
-  "fpr": 0.082,
-  "tpr": 0.585
+  "fpr": 0.077,
+  "tpr": 0.538
  },
  {
   "model": "LightGBM",
-  "fpr": 0.087,
-  "tpr": 0.611
+  "fpr": 0.085,
+  "tpr": 0.56
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.092,
+  "tpr": 0.579
  },
  {
   "model": "LightGBM",
   "fpr": 0.097,
-  "tpr": 0.662
+  "tpr": 0.601
  },
  {
   "model": "LightGBM",
-  "fpr": 0.103,
-  "tpr": 0.683
+  "fpr": 0.101,
+  "tpr": 0.627
  },
  {
   "model": "LightGBM",
-  "fpr": 0.106,
-  "tpr": 0.696
+  "fpr": 0.107,
+  "tpr": 0.643
  },
  {
   "model": "LightGBM",
-  "fpr": 0.115,
-  "tpr": 0.703
+  "fpr": 0.116,
+  "tpr": 0.658
  },
  {
   "model": "LightGBM",
   "fpr": 0.12,
-  "tpr": 0.721
+  "tpr": 0.667
  },
  {
   "model": "LightGBM",
-  "fpr": 0.125,
-  "tpr": 0.734
+  "fpr": 0.127,
+  "tpr": 0.681
  },
  {
   "model": "LightGBM",
-  "fpr": 0.134,
-  "tpr": 0.756
+  "fpr": 0.136,
+  "tpr": 0.692
  },
  {
   "model": "LightGBM",
-  "fpr": 0.141,
-  "tpr": 0.769
+  "fpr": 0.146,
+  "tpr": 0.704
  },
  {
   "model": "LightGBM",
-  "fpr": 0.151,
-  "tpr": 0.781
+  "fpr": 0.157,
+  "tpr": 0.716
  },
  {
   "model": "LightGBM",
-  "fpr": 0.161,
-  "tpr": 0.788
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.169,
-  "tpr": 0.796
+  "fpr": 0.167,
+  "tpr": 0.73
  },
  {
   "model": "LightGBM",
   "fpr": 0.175,
-  "tpr": 0.806
+  "tpr": 0.737
  },
  {
   "model": "LightGBM",
-  "fpr": 0.186,
-  "tpr": 0.817
+  "fpr": 0.182,
+  "tpr": 0.749
  },
  {
   "model": "LightGBM",
-  "fpr": 0.214,
-  "tpr": 0.852
+  "fpr": 0.189,
+  "tpr": 0.761
  },
  {
   "model": "LightGBM",
-  "fpr": 0.228,
-  "tpr": 0.862
+  "fpr": 0.256,
+  "tpr": 0.831
  },
  {
   "model": "LightGBM",
-  "fpr": 0.244,
-  "tpr": 0.871
+  "fpr": 0.268,
+  "tpr": 0.838
  },
  {
   "model": "LightGBM",
-  "fpr": 0.262,
-  "tpr": 0.879
+  "fpr": 0.28,
+  "tpr": 0.847
  },
  {
   "model": "LightGBM",
-  "fpr": 0.277,
-  "tpr": 0.89
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.298,
-  "tpr": 0.899
+  "fpr": 0.293,
+  "tpr": 0.855
  },
  {
   "model": "LightGBM",
   "fpr": 0.308,
+  "tpr": 0.865
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.323,
+  "tpr": 0.872
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.335,
+  "tpr": 0.88
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.351,
+  "tpr": 0.885
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.369,
+  "tpr": 0.89
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.392,
+  "tpr": 0.898
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.405,
   "tpr": 0.904
  },
  {
   "model": "LightGBM",
-  "fpr": 0.318,
+  "fpr": 0.418,
   "tpr": 0.91
  },
  {
   "model": "LightGBM",
-  "fpr": 0.34,
-  "tpr": 0.917
+  "fpr": 0.435,
+  "tpr": 0.918
  },
  {
   "model": "LightGBM",
-  "fpr": 0.364,
-  "tpr": 0.924
+  "fpr": 0.45,
+  "tpr": 0.921
  },
  {
   "model": "LightGBM",
-  "fpr": 0.372,
-  "tpr": 0.93
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.387,
-  "tpr": 0.936
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.418,
-  "tpr": 0.943
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.432,
-  "tpr": 0.949
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.451,
-  "tpr": 0.954
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.477,
-  "tpr": 0.957
+  "fpr": 0.465,
+  "tpr": 0.927
  },
  {
   "model": "LightGBM",
   "fpr": 0.492,
-  "tpr": 0.961
+  "tpr": 0.931
  },
  {
   "model": "LightGBM",
-  "fpr": 0.514,
-  "tpr": 0.966
+  "fpr": 0.507,
+  "tpr": 0.935
  },
  {
   "model": "LightGBM",
-  "fpr": 0.532,
-  "tpr": 0.969
+  "fpr": 0.525,
+  "tpr": 0.938
  },
  {
   "model": "LightGBM",
-  "fpr": 0.596,
-  "tpr": 0.974
+  "fpr": 0.552,
+  "tpr": 0.943
  },
  {
   "model": "LightGBM",
-  "fpr": 0.665,
-  "tpr": 0.982
+  "fpr": 0.583,
+  "tpr": 0.951
  },
  {
   "model": "LightGBM",
-  "fpr": 0.688,
-  "tpr": 0.985
+  "fpr": 0.741,
+  "tpr": 0.972
  },
  {
   "model": "LightGBM",
-  "fpr": 0.758,
+  "fpr": 0.757,
+  "tpr": 0.976
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.792,
+  "tpr": 0.979
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.816,
+  "tpr": 0.983
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.838,
+  "tpr": 0.987
+ },
+ {
+  "model": "LightGBM",
+  "fpr": 0.867,
   "tpr": 0.989
  },
  {
   "model": "LightGBM",
-  "fpr": 0.813,
-  "tpr": 0.993
- },
- {
-  "model": "LightGBM",
-  "fpr": 0.964,
-  "tpr": 0.999
+  "fpr": 0.912,
+  "tpr": 0.997
  },
  {
   "model": "LightGBM",
@@ -907,291 +907,291 @@
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.001,
-  "tpr": 0.067
+  "tpr": 0.054
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.002,
-  "tpr": 0.107
+  "tpr": 0.14
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.002,
-  "tpr": 0.171
+  "tpr": 0.173
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.002,
-  "tpr": 0.204
+  "tpr": 0.265
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.002,
-  "tpr": 0.262
- },
- {
-  "model": "Avec fuite (Tags)",
-  "fpr": 0.002,
-  "tpr": 0.313
+  "tpr": 0.309
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.003,
-  "tpr": 0.352
+  "tpr": 0.342
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "fpr": 0.003,
+  "tpr": 0.4
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.004,
-  "tpr": 0.411
- },
- {
-  "model": "Avec fuite (Tags)",
-  "fpr": 0.004,
-  "tpr": 0.434
+  "tpr": 0.48
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.006,
-  "tpr": 0.528
+  "tpr": 0.529
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "fpr": 0.006,
+  "tpr": 0.569
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.007,
-  "tpr": 0.561
- },
- {
-  "model": "Avec fuite (Tags)",
-  "fpr": 0.007,
-  "tpr": 0.573
+  "tpr": 0.584
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.008,
-  "tpr": 0.631
+  "tpr": 0.609
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.009,
-  "tpr": 0.661
+  "fpr": 0.008,
+  "tpr": 0.656
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.01,
-  "tpr": 0.693
+  "tpr": 0.675
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "fpr": 0.011,
+  "tpr": 0.721
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.012,
-  "tpr": 0.743
+  "tpr": 0.753
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.013,
-  "tpr": 0.758
+  "fpr": 0.014,
+  "tpr": 0.757
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.015,
-  "tpr": 0.77
+  "tpr": 0.776
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.018,
-  "tpr": 0.783
+  "fpr": 0.02,
+  "tpr": 0.799
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.022,
-  "tpr": 0.794
+  "fpr": 0.024,
+  "tpr": 0.811
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.023,
-  "tpr": 0.81
- },
- {
-  "model": "Avec fuite (Tags)",
-  "fpr": 0.027,
-  "tpr": 0.819
+  "fpr": 0.025,
+  "tpr": 0.821
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.03,
+  "tpr": 0.825
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "fpr": 0.033,
   "tpr": 0.837
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.037,
-  "tpr": 0.842
+  "tpr": 0.843
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.039,
-  "tpr": 0.847
+  "fpr": 0.038,
+  "tpr": 0.851
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.043,
-  "tpr": 0.874
+  "tpr": 0.875
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.046,
-  "tpr": 0.883
+  "fpr": 0.045,
+  "tpr": 0.879
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.048,
-  "tpr": 0.89
+  "tpr": 0.887
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.056,
-  "tpr": 0.908
+  "fpr": 0.055,
+  "tpr": 0.903
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "fpr": 0.057,
+  "tpr": 0.91
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.06,
-  "tpr": 0.915
+  "tpr": 0.918
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.061,
-  "tpr": 0.927
+  "fpr": 0.062,
+  "tpr": 0.931
  },
  {
   "model": "Avec fuite (Tags)",
   "fpr": 0.064,
-  "tpr": 0.93
+  "tpr": 0.94
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.066,
-  "tpr": 0.936
+  "fpr": 0.072,
+  "tpr": 0.944
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.069,
-  "tpr": 0.942
- },
- {
-  "model": "Avec fuite (Tags)",
-  "fpr": 0.074,
+  "fpr": 0.075,
   "tpr": 0.947
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.082,
-  "tpr": 0.948
+  "fpr": 0.085,
+  "tpr": 0.949
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.088,
+  "fpr": 0.096,
   "tpr": 0.953
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.1,
-  "tpr": 0.956
+  "fpr": 0.104,
+  "tpr": 0.96
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.113,
-  "tpr": 0.963
+  "fpr": 0.107,
+  "tpr": 0.962
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.123,
-  "tpr": 0.966
+  "fpr": 0.12,
+  "tpr": 0.967
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.133,
-  "tpr": 0.969
- },
- {
-  "model": "Avec fuite (Tags)",
-  "fpr": 0.142,
+  "fpr": 0.132,
   "tpr": 0.97
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.149,
-  "tpr": 0.975
+  "fpr": 0.139,
+  "tpr": 0.971
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.191,
+  "fpr": 0.149,
+  "tpr": 0.974
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "fpr": 0.171,
   "tpr": 0.978
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.196,
+  "fpr": 0.187,
   "tpr": 0.98
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.244,
-  "tpr": 0.983
+  "fpr": 0.204,
+  "tpr": 0.982
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.256,
-  "tpr": 0.985
+  "fpr": 0.254,
+  "tpr": 0.984
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.291,
-  "tpr": 0.988
+  "fpr": 0.3,
+  "tpr": 0.987
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.419,
+  "fpr": 0.37,
   "tpr": 0.989
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.499,
-  "tpr": 0.99
+  "fpr": 0.495,
+  "tpr": 0.989
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.532,
-  "tpr": 0.992
+  "fpr": 0.542,
+  "tpr": 0.991
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.565,
+  "fpr": 0.575,
+  "tpr": 0.993
+ },
+ {
+  "model": "Avec fuite (Tags)",
+  "fpr": 0.637,
   "tpr": 0.994
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.611,
-  "tpr": 0.994
+  "fpr": 0.726,
+  "tpr": 0.997
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.738,
+  "fpr": 0.782,
   "tpr": 0.998
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.777,
+  "fpr": 0.85,
   "tpr": 0.998
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.853,
-  "tpr": 0.998
- },
- {
-  "model": "Avec fuite (Tags)",
-  "fpr": 0.888,
+  "fpr": 0.896,
   "tpr": 0.999
  },
  {
   "model": "Avec fuite (Tags)",
-  "fpr": 0.923,
+  "fpr": 0.961,
   "tpr": 0.999
  },
  {
