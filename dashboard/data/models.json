@@ -14,25 +14,31 @@
  {
   "model": "Logistique",
   "kind": "modèle",
-  "cv_auc": 0.8952,
-  "test_auc": 0.8736
+  "cv_auc": 0.8631,
+  "test_auc": 0.8462
  },
  {
   "model": "Random Forest",
   "kind": "modèle",
-  "cv_auc": 0.9061,
-  "test_auc": 0.8859
+  "cv_auc": 0.8792,
+  "test_auc": 0.8613
  },
  {
   "model": "LightGBM",
   "kind": "retenu",
-  "cv_auc": 0.9064,
-  "test_auc": 0.8889
+  "cv_auc": 0.8802,
+  "test_auc": 0.8611
+ },
+ {
+  "model": "Avec dernière activité",
+  "kind": "fuite",
+  "cv_auc": null,
+  "test_auc": 0.8882
  },
  {
   "model": "Avec fuite (Tags)",
   "kind": "fuite",
   "cv_auc": null,
-  "test_auc": 0.976
+  "test_auc": 0.9759
  }
 ]

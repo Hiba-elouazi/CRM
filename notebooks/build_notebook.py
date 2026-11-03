@@ -67,7 +67,17 @@ md("""« Closed by Horizzon » = 99 % de conversion, « Ringing » = 3 % : ces v
 pas le prospect. Un modèle qui les utilise obtient un score spectaculaire (AUC 0,976, exactitude 93 % dans notre
 test) **mais il est inutilisable** : au moment où il faut décider qui appeler, ces colonnes sont vides.
 
-**Notre choix :** exclure toutes les colonnes post-contact.""")
+**Notre choix :** exclure toutes les colonnes post-contact.
+
+### Deuxième piège, plus subtil : `Last Activity`
+Cette colonne n'est pas la première action du prospect mais sa **dernière activité connue à la date d'export**,
+donc souvent une action de l'équipe commerciale : SMS envoyé, appel passé, prospect injoignable.""")
+code("conv('Last Activity', 12)")
+md("""« SMS Sent » (63 % de conversion) est un SMS envoyé par le commercial, en général à un prospect déjà intéressé ;
+« Had a Phone Conversation » ou « Unreachable » décrivent l'appel lui-même. Garder cette colonne ferait gagner
+près de 3 points d'AUC… grâce à de l'information que l'on n'a pas au moment de décider qui appeler.
+Nous l'excluons aussi : notre chiffre est plus bas, mais il est honnête. (Elle reste affichée dans le CRM,
+à titre d'information, sans entrer dans le score.)""")
 code("print('Colonnes exclues :', LEAKY_COLS)\nprint('Variables retenues :', [FR_LABELS[f] for f in FEATURES])\nX.head()")
 
 md("""## 3. Modèles et comparaison
@@ -83,8 +93,11 @@ md("""**Lecture critique.** LightGBM et Random Forest sont au coude-à-coude (é
 validation croisée). On retient **LightGBM** : meilleur AUC (de peu) en test et en validation croisée, rapide,
 compatible avec les explications TreeSHAP par lead, et il accepte une **contrainte monotone** : plus de temps passé
 sur le site ne peut jamais faire baisser le score (sans contrainte, le score faisait des sauts incohérents). La régression logistique, à peine moins bonne,
-sert de version légère dans le simulateur du tableau de bord. Le modèle « avec fuite » est près de 9 points au-dessus :
+sert de version légère dans le simulateur du tableau de bord. Les modèles « avec fuite » sont au-dessus :
 c'est exactement l'écart qu'il ne faut pas croire.""")
+code("""print('AUC modèle de production (sans fuite) :', m['production_model']['test_auc'])
+print('AUC avec Last Activity (fuite niveau 2) :', m['leakage_last_activity']['auc_with_last_activity'])
+print('AUC avec Tags + Lead Quality (fuite niveau 1) :', m['leakage']['auc_with_leakage'])""")
 
 md("## 4. Indicateurs métier\nUn AUC ne parle pas à un directeur commercial. Traduisons en appels et en inscriptions.")
 code("""display(Image('../reports/figures/gains_curve.png', width=560))
@@ -122,7 +135,7 @@ Le score n'a de valeur que s'il arrive là où travaillent les commerciaux. Deux
 
 ```bash
 python src/setup_espocrm.py      # crée les champs personnalisés et la vue liste
-python src/push_leads.py --limit 300
+python src/push_leads.py import --limit 300
 uvicorn api.app:app --port 8000  # formulaire de démo sur http://localhost:8000
 ```""")
 

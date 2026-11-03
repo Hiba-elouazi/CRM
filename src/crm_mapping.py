@@ -68,7 +68,7 @@ def lead_payload(row: pd.Series, scored: pd.Series, first: str, last: str, email
         "cTempsSite": float(row["time_on_site_min"]), "cVisites": int(row["visits"]),
         "cPagesParVisite": float(row["pages_per_visit"]),
         "cOrigineLead": fr(row["lead_origin"]), "cSourceAcquisition": fr(row["lead_source"]),
-        "cDerniereActivite": fr(row["last_activity"]), "cSituationPro": fr(row["occupation"]),
+        "cDerniereActivite": fr(row.get("last_activity", "Unknown")), "cSituationPro": fr(row["occupation"]),
         "cSpecialisation": fr(row["specialization"]),
         "cRefusEmail": bool(row["do_not_email"]), "cGuideTelecharge": bool(row["free_copy_requested"]),
     }

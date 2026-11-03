@@ -16,7 +16,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crm_mapping import hot_lead_task, lead_payload, pseudonym, utc_now  # noqa: E402
 from espocrm_client import EspoCRM  # noqa: E402
-from features import CATEGORICAL, FEATURES, VALUE_FR  # noqa: E402
+from features import CATEGORICAL, FEATURES, INFO_ONLY, VALUE_FR  # noqa: E402
 from scoring import LeadScorer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,8 +33,8 @@ def note_text(scored) -> str:
 def cmd_import(crm: EspoCRM, scorer: LeadScorer, limit: int, max_tasks: int) -> None:
     df = pd.read_csv(ROOT / "data" / "processed" / "test_scored.csv")
     df = df.sample(n=min(limit, len(df)), random_state=12)  # échantillon représentatif (tous segments)
-    X = df[FEATURES].copy()
-    for c in CATEGORICAL:
+    X = df[FEATURES + INFO_ONLY].copy()  # last_activity : affichée dans le CRM, ignorée par le modèle
+    for c in CATEGORICAL + INFO_ONLY:
         X[c] = X[c].astype(str)
     scored = scorer.score_frame(X)
     owner = crm.get("User", maxSize=1, **{"where[0][type]": "equals", "where[0][attribute]": "userName",
