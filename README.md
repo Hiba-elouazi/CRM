@@ -2,8 +2,6 @@
 
 **Équipe 12 — Hiba El Ouazi · Nourhane Elhouari** · Module Webmarketing et CRM · ENSAH, TDIA3, S5, 2026/2027 · Pr. Sara Ouald Chaib
 
-[![Tests](https://github.com/Hiba-elouazi/CRM/actions/workflows/tests.yml/badge.svg)](https://github.com/Hiba-elouazi/CRM/actions/workflows/tests.yml)
-
 > Un prospect remplit le formulaire du site d'une école. En moins d'une seconde, il reçoit un **score IA de 0 à 100**,
 > un **segment** (Chaud / Tiède / Froid), les **3 raisons** de ce score en langage commercial et l'**action recommandée**,
 > directement dans sa fiche EspoCRM. Les leads chauds déclenchent une tâche « Appeler dans l'heure ».
