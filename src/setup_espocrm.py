@@ -10,7 +10,9 @@
   3. trie la liste des leads par Score IA décroissant
   4. crée un rôle et un utilisateur API « lead-scoring-bot » et écrit sa clé dans .env
   5. (option --webhook-url) crée le webhook Lead.create -> API de scoring, pour scorer
-     automatiquement les leads saisis à la main dans EspoCRM
+     automatiquement les leads saisis à la main dans EspoCRM. Conseil : importer les leads de démo
+     (push_leads.py import) AVANT de créer le webhook, sinon EspoCRM met 300 envois en file
+     (par paquets de 20 environ toutes les 2 minutes) et la démo du webhook attend la fin de la file.
 """
 from __future__ import annotations
 
@@ -115,9 +117,13 @@ def ensure_webhook(crm: EspoCRM, url: str, token: str) -> str:
     """
     full = f"{url}{'&' if '?' in url else '?'}token={token}"
     hooks = crm.get("Webhook", maxSize=50)["list"]
-    for h in hooks:  # supprime les anciens webhooks vers la même route (sans jeton ou jeton périmé)
-        if h["event"] == "Lead.create" and h["url"].split("?")[0] == url and h["url"] != full:
+    route = url.split("?")[0].rstrip("/").rsplit("/", 3)[-3:]  # .../webhooks/espocrm/lead
+    for h in list(hooks):  # supprime les anciens webhooks vers notre route (autre adresse, jeton périmé...)
+        same_route = h["url"].split("?")[0].rstrip("/").rsplit("/", 3)[-3:] == route
+        if h["event"] == "Lead.create" and same_route and h["url"] != full:
             crm.delete(f"Webhook/{h['id']}")
+            hooks.remove(h)
+            print("  - ancien webhook supprimé")
     current = next((h for h in hooks if h["event"] == "Lead.create" and h["url"] == full), None)
     if current:
         print("  = webhook déjà présent")
@@ -125,6 +131,16 @@ def ensure_webhook(crm: EspoCRM, url: str, token: str) -> str:
     hook = crm.post("Webhook", {"event": "Lead.create", "url": full, "isActive": True})
     print(f"  + webhook Lead.create -> {url}?token=… (envois signés HMAC-SHA256)")
     return hook["secretKey"]
+
+
+def ensure_webhook_job(crm: EspoCRM) -> None:
+    """Traite la file des webhooks chaque minute (au lieu de toutes les 2 min par défaut)."""
+    jobs = crm.get("ScheduledJob", maxSize=5, **{"where[0][type]": "equals", "where[0][attribute]": "job",
+                                                  "where[0][value]": "ProcessWebhookQueue"})["list"]
+    for j in jobs:
+        if j.get("scheduling") != "* * * * *":
+            crm.put(f"ScheduledJob/{j['id']}", {"scheduling": "* * * * *"})
+    print("  ✓ file des webhooks traitée chaque minute")
 
 
 def write_env(values: dict[str, str]) -> None:
@@ -162,6 +178,7 @@ def main() -> None:
         if not os.getenv("WEBHOOK_TOKEN"):
             write_env({"WEBHOOK_TOKEN": token})
         secret = ensure_webhook(crm, a.webhook_url, token)
+        ensure_webhook_job(crm)
         if secret != os.getenv("WEBHOOK_SECRET"):
             write_env({"WEBHOOK_SECRET": secret})
     try:
