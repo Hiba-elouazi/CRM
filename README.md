@@ -18,6 +18,7 @@
 | **Notebook exécuté** | [`notebooks/01_lead_scoring.ipynb`](notebooks/01_lead_scoring.ipynb) |
 | **Tableau de bord interactif** (hors ligne, un seul fichier) | [`dashboard/tableau_de_bord.html`](dashboard/tableau_de_bord.html) |
 | Guide de démo pas à pas (jour J) | [`docs/GUIDE_DEMO.md`](docs/GUIDE_DEMO.md) |
+| **Dossier complet du projet** (de A à Z, tâches restantes, tests) | [`docs/Dossier_complet_Equipe12.pdf`](docs/Dossier_complet_Equipe12.pdf) |
 | Données | [`data/raw/Leads.csv`](data/raw/Leads.csv) (public), [`data/processed/test_scored.csv`](data/processed/test_scored.csv) |
 
 ## Le problème
