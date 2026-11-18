@@ -20,7 +20,7 @@ services:
       retries: 10
 
   espocrm:
-    image: espocrm/espocrm:latest
+    image: espocrm/espocrm:9.2.7-apache   # version fixée (testée) : « latest » passerait à la 10.x
     container_name: espocrm
     environment:
       ESPOCRM_DATABASE_PLATFORM: Mysql
@@ -32,11 +32,16 @@ services:
       ESPOCRM_SITE_URL: "http://localhost:8080"
       ESPOCRM_CONFIG_LANGUAGE: fr_FR
       ESPOCRM_CONFIG_TIME_ZONE: Africa/Casablanca
-      ESPOCRM_CONFIG_DEFAULT_CURRENCY: MAD
+      # Webhooks : EspoCRM n'en traite que 20 toutes les 2 min par défaut ; après l'import de 300 leads,
+      # un lead saisi à la main attendrait ~30 min. On augmente les portions (fréquence : setup_espocrm.py).
+      ESPOCRM_CONFIG_WEBHOOK_QUEUE_EVENT_PORTION_SIZE: 500
+      ESPOCRM_CONFIG_WEBHOOK_QUEUE_PORTION_SIZE: 500
     volumes:
       - espocrm:/var/www/html
     ports:
       - "8080:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # webhook vers une API lancée hors Docker (option B)
     depends_on:
       espocrm-db:
         condition: service_healthy
@@ -44,11 +49,13 @@ services:
 
   # Exécute les tâches planifiées d'EspoCRM (dont l'envoi des webhooks)
   espocrm-daemon:
-    image: espocrm/espocrm:latest
+    image: espocrm/espocrm:9.2.7-apache   # version fixée (testée) : « latest » passerait à la 10.x
     container_name: espocrm-daemon
     volumes:
       - espocrm:/var/www/html
     entrypoint: docker-daemon.sh
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       - espocrm
     restart: unless-stopped

@@ -10,13 +10,16 @@
   3. trie la liste des leads par Score IA décroissant
   4. crée un rôle et un utilisateur API « lead-scoring-bot » et écrit sa clé dans .env
   5. (option --webhook-url) crée le webhook Lead.create -> API de scoring, pour scorer
-     automatiquement les leads saisis à la main dans EspoCRM
+     automatiquement les leads saisis à la main dans EspoCRM. Conseil : importer les leads de démo
+     (push_leads.py import) AVANT de créer le webhook, sinon EspoCRM met 300 envois en file
+     (par paquets de 20 environ toutes les 2 minutes) et la démo du webhook attend la fin de la file.
 """
 from __future__ import annotations
 
 import argparse
 import getpass
 import os
+import secrets
 import sys
 from pathlib import Path
 
@@ -60,7 +63,8 @@ def ensure_layouts(crm: EspoCRM) -> None:
         [{"name": "cOrigineLead"}, {"name": "cSourceAcquisition"}],
         [{"name": "cSituationPro"}, {"name": "cSpecialisation"}],
         [{"name": "cRefusEmail"}, {"name": "cGuideTelecharge"}],
-        [{"name": "cDateScore"}, False],
+        [{"name": "cUtmSource"}, {"name": "cUtmCampaign"}],
+        [{"name": "cDateScore"}, {"name": "cConsentementDate"}],
     ]})
     crm.put("Lead/layout/detail", detail)
     filters = crm.get("Lead/layout/filters")
@@ -105,22 +109,47 @@ def ensure_api_user(crm: EspoCRM) -> str | None:
     return key
 
 
-def ensure_webhook(crm: EspoCRM, url: str) -> None:
+def ensure_webhook(crm: EspoCRM, url: str, token: str) -> str:
+    """Webhook Lead.create -> API. Retourne la clé secrète qu'EspoCRM utilise pour signer chaque envoi.
+
+    L'URL porte un jeton (WEBHOOK_TOKEN) et chaque envoi est signé (en-tête X-Signature, HMAC-SHA256) :
+    l'API vérifie les deux.
+    """
+    full = f"{url}{'&' if '?' in url else '?'}token={token}"
     hooks = crm.get("Webhook", maxSize=50)["list"]
-    if any(h["event"] == "Lead.create" and h["url"] == url for h in hooks):
+    route = url.split("?")[0].rstrip("/").rsplit("/", 3)[-3:]  # .../webhooks/espocrm/lead
+    for h in list(hooks):  # supprime les anciens webhooks vers notre route (autre adresse, jeton périmé...)
+        same_route = h["url"].split("?")[0].rstrip("/").rsplit("/", 3)[-3:] == route
+        if h["event"] == "Lead.create" and same_route and h["url"] != full:
+            crm.delete(f"Webhook/{h['id']}")
+            hooks.remove(h)
+            print("  - ancien webhook supprimé")
+    current = next((h for h in hooks if h["event"] == "Lead.create" and h["url"] == full), None)
+    if current:
         print("  = webhook déjà présent")
-        return
-    crm.post("Webhook", {"event": "Lead.create", "url": url, "isActive": True})
-    print(f"  + webhook Lead.create -> {url}")
+        return crm.get(f"Webhook/{current['id']}")["secretKey"]
+    hook = crm.post("Webhook", {"event": "Lead.create", "url": full, "isActive": True})
+    print(f"  + webhook Lead.create -> {url}?token=… (envois signés HMAC-SHA256)")
+    return hook["secretKey"]
 
 
-def write_env(url: str, key: str) -> None:
+def ensure_webhook_job(crm: EspoCRM) -> None:
+    """Traite la file des webhooks chaque minute (au lieu de toutes les 2 min par défaut)."""
+    jobs = crm.get("ScheduledJob", maxSize=5, **{"where[0][type]": "equals", "where[0][attribute]": "job",
+                                                  "where[0][value]": "ProcessWebhookQueue"})["list"]
+    for j in jobs:
+        if j.get("scheduling") != "* * * * *":
+            crm.put(f"ScheduledJob/{j['id']}", {"scheduling": "* * * * *"})
+    print("  ✓ file des webhooks traitée chaque minute")
+
+
+def write_env(values: dict[str, str]) -> None:
     env = ROOT / ".env"
     lines = [ln for ln in (env.read_text().splitlines() if env.exists() else [])
-             if not ln.startswith(("ESPO_URL=", "ESPO_API_KEY="))]
-    lines += [f"ESPO_URL={url}", f"ESPO_API_KEY={key}"]
+             if not ln.startswith(tuple(f"{k}=" for k in values))]
+    lines += [f"{k}={v}" for k, v in values.items()]
     env.write_text("\n".join(lines) + "\n")
-    print("  ✓ .env mis à jour")
+    print("  ✓ .env mis à jour (" + ", ".join(values) + ")")
 
 
 def main() -> None:
@@ -142,9 +171,16 @@ def main() -> None:
     print("4. Utilisateur API")
     key = ensure_api_user(crm)
     if key:
-        write_env(a.url, key)
+        write_env({"ESPO_URL": a.url, "ESPO_API_KEY": key})
     if a.webhook_url:
-        print("5. Webhook"); ensure_webhook(crm, a.webhook_url)
+        print("5. Webhook")
+        token = os.getenv("WEBHOOK_TOKEN") or secrets.token_urlsafe(24)
+        if not os.getenv("WEBHOOK_TOKEN"):
+            write_env({"WEBHOOK_TOKEN": token})
+        secret = ensure_webhook(crm, a.webhook_url, token)
+        ensure_webhook_job(crm)
+        if secret != os.getenv("WEBHOOK_SECRET"):
+            write_env({"WEBHOOK_SECRET": secret})
     try:
         crm.post("Admin/rebuild", {})
     except RuntimeError:

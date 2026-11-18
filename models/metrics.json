@@ -5,7 +5,7 @@
     "n_train": 6930,
     "n_test": 2310,
     "base_conversion_rate": 38.5,
-    "n_features": 11
+    "n_features": 10
   },
   "model_comparison": [
     {
@@ -22,36 +22,36 @@
     },
     {
       "model": "Régression logistique",
-      "cv_auc_mean": 0.8952,
-      "cv_auc_std": 0.0061,
-      "test_auc": 0.8736,
-      "accuracy": 0.8017,
-      "precision": 0.7517,
-      "recall": 0.7247,
-      "f1": 0.738,
-      "brier": 0.1392
+      "cv_auc_mean": 0.8631,
+      "cv_auc_std": 0.0074,
+      "test_auc": 0.8462,
+      "accuracy": 0.7844,
+      "precision": 0.75,
+      "recall": 0.6607,
+      "f1": 0.7025,
+      "brier": 0.1526
     },
     {
       "model": "Random Forest",
-      "cv_auc_mean": 0.9061,
-      "cv_auc_std": 0.0036,
-      "test_auc": 0.8859,
-      "accuracy": 0.816,
-      "precision": 0.7688,
-      "recall": 0.7472,
-      "f1": 0.7578,
-      "brier": 0.1309
+      "cv_auc_mean": 0.8792,
+      "cv_auc_std": 0.0061,
+      "test_auc": 0.8613,
+      "accuracy": 0.7957,
+      "precision": 0.7639,
+      "recall": 0.6798,
+      "f1": 0.7194,
+      "brier": 0.1433
     },
     {
       "model": "LightGBM",
-      "cv_auc_mean": 0.9064,
-      "cv_auc_std": 0.0035,
-      "test_auc": 0.8889,
-      "accuracy": 0.8238,
-      "precision": 0.7663,
-      "recall": 0.7809,
-      "f1": 0.7735,
-      "brier": 0.13
+      "cv_auc_mean": 0.8802,
+      "cv_auc_std": 0.0054,
+      "test_auc": 0.8611,
+      "accuracy": 0.7935,
+      "precision": 0.7427,
+      "recall": 0.7101,
+      "f1": 0.726,
+      "brier": 0.1452
     }
   ],
   "leakage": {
@@ -59,44 +59,101 @@
       "Tags",
       "Lead Quality"
     ],
-    "auc_with_leakage": 0.976,
-    "accuracy_with_leakage": 0.9303,
+    "auc_with_leakage": 0.9759,
+    "accuracy_with_leakage": 0.9299,
     "explanation": "Tags et Lead Quality sont saisis par les commerciaux APRÈS l'appel (ex. 'Closed by Horizzon' = 99 % de conversion). Inutilisables pour décider qui appeler."
+  },
+  "leakage_last_activity": {
+    "column": "Last Activity",
+    "auc_with_last_activity": 0.8882,
+    "conversion_by_activity": [
+      {
+        "activity": "Non renseigné",
+        "conv_rate": 78.6,
+        "n": 103
+      },
+      {
+        "activity": "SMS reçu",
+        "conv_rate": 62.9,
+        "n": 2745
+      },
+      {
+        "activity": "Autre",
+        "conv_rate": 41.0,
+        "n": 205
+      },
+      {
+        "activity": "E-mail ouvert",
+        "conv_rate": 36.5,
+        "n": 3437
+      },
+      {
+        "activity": "Lien e-mail cliqué",
+        "conv_rate": 27.3,
+        "n": 267
+      },
+      {
+        "activity": "Formulaire soumis",
+        "conv_rate": 24.1,
+        "n": 116
+      },
+      {
+        "activity": "Page visitée",
+        "conv_rate": 23.6,
+        "n": 640
+      },
+      {
+        "activity": "Devenu lead",
+        "conv_rate": 12.6,
+        "n": 428
+      },
+      {
+        "activity": "Conversation chat",
+        "conv_rate": 8.6,
+        "n": 973
+      },
+      {
+        "activity": "E-mail rejeté (bounce)",
+        "conv_rate": 8.0,
+        "n": 326
+      }
+    ],
+    "explanation": "Last Activity est la dernière activité connue à la date d'export : souvent une action du commercial (« SMS envoyé » = 63 % de conversion, appel passé, injoignable). Elle gonfle l'AUC mais n'est pas connue au moment de décider qui appeler."
   },
   "production_model": {
     "name": "LightGBM",
-    "test_auc": 0.8889,
-    "brier": 0.13,
-    "top30_conv_rate": 81.5,
-    "top30_share_conversions": 63.5,
-    "lift_top30": 2.12,
-    "hot_conv_rate": 81.6,
-    "hot_lift": 2.12
+    "test_auc": 0.8611,
+    "brier": 0.1452,
+    "top30_conv_rate": 79.8,
+    "top30_share_conversions": 62.1,
+    "lift_top30": 2.07,
+    "hot_conv_rate": 80.4,
+    "hot_lift": 2.09
   },
   "bands": [
     {
       "band": "Chaud",
       "sla": "Appeler dans l'heure",
-      "n": 657,
-      "share_leads": 28.4,
-      "conv_rate": 81.6,
-      "share_conversions": 60.2
+      "n": 612,
+      "share_leads": 26.5,
+      "conv_rate": 80.4,
+      "share_conversions": 55.3
     },
     {
       "band": "Tiède",
       "sla": "Relance e-mail + appel sous 48 h",
-      "n": 333,
-      "share_leads": 14.4,
-      "conv_rate": 57.4,
-      "share_conversions": 21.5
+      "n": 309,
+      "share_leads": 13.4,
+      "conv_rate": 56.3,
+      "share_conversions": 19.6
     },
     {
       "band": "Froid",
       "sla": "Nurturing automatique (séquence e-mail)",
-      "n": 1320,
-      "share_leads": 57.1,
-      "conv_rate": 12.3,
-      "share_conversions": 18.3
+      "n": 1389,
+      "share_leads": 60.1,
+      "conv_rate": 16.1,
+      "share_conversions": 25.2
     }
   ],
   "gains": [
@@ -108,162 +165,157 @@
     },
     {
       "pct_leads": 20,
-      "pct_conversions": 44.7,
-      "conv_rate_contacted": 86.1,
-      "decile_conv_rate": 79.7
+      "pct_conversions": 44.0,
+      "conv_rate_contacted": 84.8,
+      "decile_conv_rate": 77.1
     },
     {
       "pct_leads": 30,
-      "pct_conversions": 63.5,
-      "conv_rate_contacted": 81.5,
-      "decile_conv_rate": 72.3
+      "pct_conversions": 62.1,
+      "conv_rate_contacted": 79.8,
+      "decile_conv_rate": 69.7
     },
     {
       "pct_leads": 40,
-      "pct_conversions": 78.4,
-      "conv_rate_contacted": 75.5,
-      "decile_conv_rate": 57.6
+      "pct_conversions": 74.9,
+      "conv_rate_contacted": 72.2,
+      "decile_conv_rate": 49.4
     },
     {
       "pct_leads": 50,
-      "pct_conversions": 88.0,
-      "conv_rate_contacted": 67.8,
-      "decile_conv_rate": 36.8
+      "pct_conversions": 84.9,
+      "conv_rate_contacted": 65.5,
+      "decile_conv_rate": 38.5
     },
     {
       "pct_leads": 60,
-      "pct_conversions": 93.6,
-      "conv_rate_contacted": 60.1,
-      "decile_conv_rate": 21.6
+      "pct_conversions": 90.8,
+      "conv_rate_contacted": 58.3,
+      "decile_conv_rate": 22.5
     },
     {
       "pct_leads": 70,
-      "pct_conversions": 96.9,
-      "conv_rate_contacted": 53.3,
-      "decile_conv_rate": 12.6
+      "pct_conversions": 94.3,
+      "conv_rate_contacted": 51.9,
+      "decile_conv_rate": 13.4
     },
     {
       "pct_leads": 80,
-      "pct_conversions": 98.4,
-      "conv_rate_contacted": 47.4,
-      "decile_conv_rate": 6.1
+      "pct_conversions": 96.5,
+      "conv_rate_contacted": 46.5,
+      "decile_conv_rate": 8.7
     },
     {
       "pct_leads": 90,
-      "pct_conversions": 99.3,
-      "conv_rate_contacted": 42.5,
-      "decile_conv_rate": 3.5
+      "pct_conversions": 98.8,
+      "conv_rate_contacted": 42.3,
+      "decile_conv_rate": 8.7
     },
     {
       "pct_leads": 100,
       "pct_conversions": 100.0,
       "conv_rate_contacted": 38.5,
-      "decile_conv_rate": 2.6
+      "decile_conv_rate": 4.8
     }
   ],
   "capacity_scenario": {
     "daily_leads": 100,
     "daily_calls": 50,
     "conversions_per_day_fifo": 19.2,
-    "conversions_per_day_model": 33.9,
-    "gain_pct": 76.1
+    "conversions_per_day_model": 32.7,
+    "gain_pct": 70.0
   },
   "global_importance": [
     {
       "feature": "time_on_site_min",
       "label": "Temps passé sur le site",
-      "importance": 1.1445
-    },
-    {
-      "feature": "last_activity",
-      "label": "Dernière activité",
-      "importance": 0.7699
+      "importance": 1.1124
     },
     {
       "feature": "occupation",
       "label": "Situation professionnelle",
-      "importance": 0.7433
+      "importance": 0.7506
     },
     {
       "feature": "lead_origin",
       "label": "Origine du lead",
-      "importance": 0.4158
+      "importance": 0.4157
     },
     {
       "feature": "specialization",
       "label": "Spécialisation visée",
-      "importance": 0.4094
-    },
-    {
-      "feature": "pages_per_visit",
-      "label": "Pages vues par visite",
-      "importance": 0.2773
+      "importance": 0.3892
     },
     {
       "feature": "visits",
       "label": "Nombre de visites",
-      "importance": 0.2475
+      "importance": 0.232
     },
     {
       "feature": "do_not_email",
       "label": "Refus des e-mails",
-      "importance": 0.2009
+      "importance": 0.219
+    },
+    {
+      "feature": "pages_per_visit",
+      "label": "Pages vues par visite",
+      "importance": 0.1971
     },
     {
       "feature": "lead_source",
       "label": "Source d'acquisition",
-      "importance": 0.1117
+      "importance": 0.1269
     },
     {
       "feature": "free_copy_requested",
       "label": "Guide gratuit téléchargé",
-      "importance": 0.0611
+      "importance": 0.064
     },
     {
       "feature": "country_known",
       "label": "Pays renseigné",
-      "importance": 0.0294
+      "importance": 0.0417
     }
   ],
   "calibration": [
     {
-      "predicted": 0.008,
-      "observed": 0.026
+      "predicted": 0.02,
+      "observed": 0.047
     },
     {
-      "predicted": 0.024,
-      "observed": 0.035
+      "predicted": 0.062,
+      "observed": 0.079
     },
     {
-      "predicted": 0.052,
-      "observed": 0.061
+      "predicted": 0.084,
+      "observed": 0.138
     },
     {
-      "predicted": 0.086,
-      "observed": 0.126
+      "predicted": 0.118,
+      "observed": 0.134
     },
     {
-      "predicted": 0.183,
-      "observed": 0.216
+      "predicted": 0.196,
+      "observed": 0.225
     },
     {
-      "predicted": 0.37,
-      "observed": 0.368
+      "predicted": 0.337,
+      "observed": 0.385
     },
     {
-      "predicted": 0.598,
-      "observed": 0.593
+      "predicted": 0.531,
+      "observed": 0.494
     },
     {
-      "predicted": 0.753,
-      "observed": 0.719
+      "predicted": 0.716,
+      "observed": 0.697
     },
     {
-      "predicted": 0.87,
-      "observed": 0.796
+      "predicted": 0.845,
+      "observed": 0.771
     },
     {
-      "predicted": 0.973,
+      "predicted": 0.968,
       "observed": 0.926
     }
   ]

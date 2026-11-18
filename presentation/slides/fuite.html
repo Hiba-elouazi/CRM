@@ -1,20 +1,25 @@
-<section id="fuite" data-transition="fade" style="background:#14213D;color:#F6F4EF;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:56px">
+<section id="fuite" data-transition="fade" style="background:#14213D;color:#F6F4EF;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#F2A07B;font-weight:600">2 · Le piège à éviter</p>
-<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#F6F4EF">Un AUC de 0,976… et pourtant inutilisable</h2>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#F6F4EF">Deux fuites de données, deux AUC trop belles</h2>
 </div>
-<div style="display:flex;flex-direction:row;gap:48px;flex:1">
-<div style="flex:1;display:flex;flex-direction:column;gap:20px;border:2px dashed #4A5A7E;border-radius:20px;padding:48px">
-<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#8E9BB5;font-weight:600">Avec fuite de données</p>
-<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#8E9BB5;text-decoration:line-through #8E9BB5">0,976</p>
-<p style="font-size:30px;line-height:1.4;color:#B8C2D6">Utilise <b style="color:#F6F4EF">Tags</b> et <b style="color:#F6F4EF">Lead Quality</b>, remplies par le commercial <b style="color:#F6F4EF">après</b> l’appel. Exemple : « Closed by Horizzon » = 99&#160;% de conversion.</p>
+<div style="display:flex;flex-direction:row;gap:36px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;border:2px dashed #4A5A7E;border-radius:20px;padding:40px">
+<p style="font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#8E9BB5;font-weight:600">Fuite flagrante</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:112px;font-weight:600;line-height:1;color:#8E9BB5;text-decoration:line-through #8E9BB5">0,976</p>
+<p style="font-size:26px;line-height:1.4;color:#B8C2D6"><b style="color:#F6F4EF">Tags</b> et <b style="color:#F6F4EF">Lead Quality</b> : remplies par le commercial <b style="color:#F6F4EF">après</b> l’appel. « Closed by Horizzon » = 99&#160;% de conversion.</p>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#1D2E52;border:2px solid #F2A07B;border-radius:20px;padding:48px">
-<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#F2A07B;font-weight:600">Notre modèle</p>
-<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:600;line-height:1;color:#F6F4EF">0,889</p>
-<p style="font-size:30px;line-height:1.4;color:#B8C2D6">N’utilise que ce que l’on sait <b style="color:#F6F4EF">avant</b> d’appeler : comportement web, engagement, profil, source. C’est le chiffre honnête.</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;border:2px dashed #4A5A7E;border-radius:20px;padding:40px">
+<p style="font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#8E9BB5;font-weight:600">Fuite subtile</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:112px;font-weight:600;line-height:1;color:#8E9BB5;text-decoration:line-through #8E9BB5">0,888</p>
+<p style="font-size:26px;line-height:1.4;color:#B8C2D6"><b style="color:#F6F4EF">Last Activity</b> : la dernière activité <b style="color:#F6F4EF">à la date d’export</b>, souvent une action du commercial. « SMS envoyé » = 63&#160;% de conversion.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;background:#1D2E52;border:2px solid #F2A07B;border-radius:20px;padding:40px">
+<p style="font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#F2A07B;font-weight:600">Notre modèle</p>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:112px;font-weight:600;line-height:1;color:#F6F4EF">0,861</p>
+<p style="font-size:26px;line-height:1.4;color:#B8C2D6">Uniquement ce que l’on sait <b style="color:#F6F4EF">avant</b> d’appeler : comportement web, profil, source, consentements. C’est le chiffre honnête.</p>
 </div>
 </div>
-<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#8E9BB5">Avec ces colonnes, l’exactitude monte aussi à 93&#160;% : séduisant, mais elle mesure le passé.</p><p style="font-size:24px;color:#8E9BB5">5 / 16</p></div>
-<aside>La fuite de données (45 s), c’est notre point de lecture critique le plus important. Dans ce jeu de données, certaines colonnes sont remplies par le commercial après l’appel, par exemple la colonne Tags avec des valeurs comme « Closed by Horizzon » ou « Ringing ». Si on les donne au modèle, il obtient 0,976 d’AUC et 93 % d’exactitude, ce qui semble excellent. Mais c’est de la triche : au moment où il faut décider qui appeler, ces colonnes sont vides. Nous les avons exclues, et notre modèle n’utilise que l’information disponible avant l’appel. Son 0,889 est moins spectaculaire, mais c’est celui qu’on obtiendrait vraiment en production.</aside>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#8E9BB5">Question à se poser pour chaque colonne : « la connaît-on au moment de décider qui appeler ? »</p><p style="font-size:24px;color:#8E9BB5">5 / 16</p></div>
+<aside>La fuite de données (45 s), c’est notre point de lecture critique le plus important, et nous en avons trouvé deux. La première est flagrante : les colonnes Tags et Lead Quality sont remplies par le commercial après l’appel, avec des valeurs comme « Closed by Horizzon ». Avec elles, le modèle obtient 0,976 d’AUC, mais c’est de la triche. La seconde est plus subtile : la colonne Last Activity n’est pas la première action du prospect, c’est sa dernière activité au moment de l’export, donc souvent une action du commercial, comme un SMS envoyé (63 % de conversion), un appel passé ou « injoignable ». Avec elle, on obtient 0,888. Nous l’avons aussi exclue. Notre modèle n’utilise que l’information disponible avant l’appel : 0,861. C’est moins spectaculaire, mais c’est le chiffre qu’on obtiendrait vraiment en production, et il dépasse notre objectif de 0,85.</aside>
 </section>

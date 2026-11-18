@@ -27,6 +27,10 @@ CUSTOM_FIELDS = [
     {"name": "specialisation", "type": "varchar", "label": "Spécialisation visée"},
     {"name": "refusEmail", "type": "bool", "label": "Refus des e-mails"},
     {"name": "guideTelecharge", "type": "bool", "label": "Guide gratuit téléchargé"},
+    {"name": "utmSource", "type": "varchar", "label": "UTM source"},
+    {"name": "utmMedium", "type": "varchar", "label": "UTM medium"},
+    {"name": "utmCampaign", "type": "varchar", "label": "UTM campagne"},
+    {"name": "consentementDate", "type": "datetime", "label": "Consentement (loi 09-08) le"},
 ]
 
 # Source d'acquisition -> liste standard « source » d'EspoCRM
@@ -54,21 +58,38 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
+def reasons_text(scored: pd.Series) -> str:
+    return "\n".join(f"{'↑' if r['direction'] == '+' else '↓'} {r['text']}" for r in scored["reasons"])
+
+
+def score_fields(row: pd.Series, scored: pd.Series) -> dict:
+    """Champs mis à jour à chaque (re)scoring : score + comportement, jamais l'identité du lead."""
+    return {
+        "cScoreIa": int(scored["score"]), "cSegmentIa": scored["band"],
+        "cRaisonsScore": reasons_text(scored), "cActionRecommandee": scored["next_best_action"],
+        "cDateScore": utc_now(),
+        "cTempsSite": float(row["time_on_site_min"]), "cVisites": int(row["visits"]),
+        "cPagesParVisite": float(row["pages_per_visit"]),
+    }
+
+
 def lead_payload(row: pd.Series, scored: pd.Series, first: str, last: str, email: str,
-                 phone: str | None = None) -> dict:
-    reasons = "\n".join(f"{'↑' if r['direction'] == '+' else '↓'} {r['text']}" for r in scored["reasons"])
+                 phone: str | None = None, utm: dict | None = None, consent: bool = True) -> dict:
+    utm = utm or {}
     return {
         "firstName": first, "lastName": last, "emailAddress": email,
         **({"phoneNumber": phone} if phone else {}),
         "status": "New", "source": STD_SOURCE.get(row["lead_source"], "Other"),
         "description": "Lead scoré automatiquement par le modèle IA (équipe 12).",
+        **({"cConsentementDate": utc_now()} if consent else {}),
+        **{f"cUtm{k.capitalize()}": v for k, v in utm.items() if v},
         "cScoreIa": int(scored["score"]), "cSegmentIa": scored["band"],
-        "cRaisonsScore": reasons, "cActionRecommandee": scored["next_best_action"],
+        "cRaisonsScore": reasons_text(scored), "cActionRecommandee": scored["next_best_action"],
         "cDateScore": utc_now(),
         "cTempsSite": float(row["time_on_site_min"]), "cVisites": int(row["visits"]),
         "cPagesParVisite": float(row["pages_per_visit"]),
         "cOrigineLead": fr(row["lead_origin"]), "cSourceAcquisition": fr(row["lead_source"]),
-        "cDerniereActivite": fr(row["last_activity"]), "cSituationPro": fr(row["occupation"]),
+        "cDerniereActivite": fr(row.get("last_activity", "Unknown")), "cSituationPro": fr(row["occupation"]),
         "cSpecialisation": fr(row["specialization"]),
         "cRefusEmail": bool(row["do_not_email"]), "cGuideTelecharge": bool(row["free_copy_requested"]),
     }
