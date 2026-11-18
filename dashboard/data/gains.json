@@ -13,56 +13,56 @@
  },
  {
   "pct_leads": 20,
-  "pct_conversions": 44.7,
-  "conv_rate_contacted": 86.1,
-  "decile_conv_rate": 79.7
+  "pct_conversions": 44.0,
+  "conv_rate_contacted": 84.8,
+  "decile_conv_rate": 77.1
  },
  {
   "pct_leads": 30,
-  "pct_conversions": 63.5,
-  "conv_rate_contacted": 81.5,
-  "decile_conv_rate": 72.3
+  "pct_conversions": 62.1,
+  "conv_rate_contacted": 79.8,
+  "decile_conv_rate": 69.7
  },
  {
   "pct_leads": 40,
-  "pct_conversions": 78.4,
-  "conv_rate_contacted": 75.5,
-  "decile_conv_rate": 57.6
+  "pct_conversions": 74.9,
+  "conv_rate_contacted": 72.2,
+  "decile_conv_rate": 49.4
  },
  {
   "pct_leads": 50,
-  "pct_conversions": 88.0,
-  "conv_rate_contacted": 67.8,
-  "decile_conv_rate": 36.8
+  "pct_conversions": 84.9,
+  "conv_rate_contacted": 65.5,
+  "decile_conv_rate": 38.5
  },
  {
   "pct_leads": 60,
-  "pct_conversions": 93.6,
-  "conv_rate_contacted": 60.1,
-  "decile_conv_rate": 21.6
+  "pct_conversions": 90.8,
+  "conv_rate_contacted": 58.3,
+  "decile_conv_rate": 22.5
  },
  {
   "pct_leads": 70,
-  "pct_conversions": 96.9,
-  "conv_rate_contacted": 53.3,
-  "decile_conv_rate": 12.6
+  "pct_conversions": 94.3,
+  "conv_rate_contacted": 51.9,
+  "decile_conv_rate": 13.4
  },
  {
   "pct_leads": 80,
-  "pct_conversions": 98.4,
-  "conv_rate_contacted": 47.4,
-  "decile_conv_rate": 6.1
+  "pct_conversions": 96.5,
+  "conv_rate_contacted": 46.5,
+  "decile_conv_rate": 8.7
  },
  {
   "pct_leads": 90,
-  "pct_conversions": 99.3,
-  "conv_rate_contacted": 42.5,
-  "decile_conv_rate": 3.5
+  "pct_conversions": 98.8,
+  "conv_rate_contacted": 42.3,
+  "decile_conv_rate": 8.7
  },
  {
   "pct_leads": 100,
   "pct_conversions": 100.0,
   "conv_rate_contacted": 38.5,
-  "decile_conv_rate": 2.6
+  "decile_conv_rate": 4.8
  }
 ]

@@ -3,8 +3,13 @@
 Principe clé : on n'utilise QUE des informations disponibles au moment où le
 commercial doit décider qui appeler (formulaire + comportement web + engagement
 marketing). Les colonnes remplies par l'équipe commerciale APRÈS le contact
-(Tags, Lead Quality, Lead Profile, Asymmetrique*, Last Notable Activity)
+(Tags, Lead Quality, Lead Profile, Asymmetrique*, Last Notable Activity, Last Activity)
 créent une fuite de données (data leakage) et sont exclues du modèle de production.
+
+Cas subtil : « Last Activity » est la DERNIÈRE activité connue au moment de l'export, donc souvent
+une action de l'équipe commerciale (« SMS Sent » = 63 % de conversion, « Had a Phone Conversation »,
+« Unreachable »...). Elle est conservée pour l'affichage dans le CRM (colonne INFO_ONLY) mais
+n'entre plus dans le modèle : train.py mesure l'écart (fuite « niveau 2 »).
 """
 from __future__ import annotations
 
@@ -24,12 +29,15 @@ LEAKY_COLS = [
     "Asymmetrique Activity Score",
     "Asymmetrique Profile Score",
     "Last Notable Activity",
+    "Last Activity",  # dernière activité à la date d'export : souvent une action du commercial
 ]
 
 NUMERIC = ["visits", "time_on_site_min", "pages_per_visit"]
 BINARY = ["do_not_email", "free_copy_requested", "country_known"]
-CATEGORICAL = ["lead_origin", "lead_source", "last_activity", "occupation", "specialization"]
+CATEGORICAL = ["lead_origin", "lead_source", "occupation", "specialization"]
 FEATURES = NUMERIC + BINARY + CATEGORICAL
+# Construites par build_features mais exclues du modèle (fuite) : affichage CRM / analyse uniquement
+INFO_ONLY = ["last_activity"]
 
 # Libellés français pour l'affichage (CRM, API, tableau de bord)
 FR_LABELS = {
@@ -143,7 +151,7 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     spec = spec.where(df["Specialization"].isna() | spec.notna(), "Other")
     out["specialization"] = spec.fillna("Unknown")
 
-    for c in CATEGORICAL:
+    for c in CATEGORICAL + INFO_ONLY:
         out[c] = out[c].astype(str)
     return out
 

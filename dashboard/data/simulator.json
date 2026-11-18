@@ -4,7 +4,7 @@
   "kind": "intercept",
   "level": "",
   "label": "",
-  "coef": 0.9785245347120978,
+  "coef": 1.678501014356548,
   "mean": null,
   "scale": null
  },
@@ -13,7 +13,7 @@
   "kind": "numeric",
   "level": "",
   "label": "Nombre de visites",
-  "coef": 0.452339586342833,
+  "coef": 0.2859881370261016,
   "mean": 1.1608867349081362,
   "scale": 0.7977207723457488
  },
@@ -22,7 +22,7 @@
   "kind": "numeric",
   "level": "",
   "label": "Temps passé sur le site",
-  "coef": 1.414177338941295,
+  "coef": 1.3815601679530103,
   "mean": 1.5840962234283185,
   "scale": 1.2036194593463017
  },
@@ -31,7 +31,7 @@
   "kind": "numeric",
   "level": "",
   "label": "Pages vues par visite",
-  "coef": -0.6444375358236085,
+  "coef": -0.30993825919460494,
   "mean": 0.9916382178423833,
   "scale": 0.6716889376347144
  },
@@ -40,7 +40,7 @@
   "kind": "binary",
   "level": "",
   "label": "Refus des e-mails",
-  "coef": -1.2856711417263162,
+  "coef": -1.3631592616420773,
   "mean": null,
   "scale": null
  },
@@ -49,7 +49,7 @@
   "kind": "binary",
   "level": "",
   "label": "Guide gratuit téléchargé",
-  "coef": -0.24771361551206275,
+  "coef": -0.19479775309049002,
   "mean": null,
   "scale": null
  },
@@ -58,7 +58,7 @@
   "kind": "binary",
   "level": "",
   "label": "Pays renseigné",
-  "coef": -1.833140683129634,
+  "coef": -1.7819822943588866,
   "mean": null,
   "scale": null
  },
@@ -67,7 +67,7 @@
   "kind": "categorical",
   "level": "API / site web",
   "label": "Origine du lead",
-  "coef": 0.17784166304241728,
+  "coef": 0.023656963999850313,
   "mean": null,
   "scale": null
  },
@@ -76,7 +76,7 @@
   "kind": "categorical",
   "level": "Formulaire landing page",
   "label": "Origine du lead",
-  "coef": -0.7386168024752332,
+  "coef": -0.7175779570867202,
   "mean": null,
   "scale": null
  },
@@ -85,7 +85,7 @@
   "kind": "categorical",
   "level": "Formulaire publicitaire",
   "label": "Origine du lead",
-  "coef": 1.856840369703035,
+  "coef": 2.166318087581546,
   "mean": null,
   "scale": null
  },
@@ -94,7 +94,7 @@
   "kind": "categorical",
   "level": "Import de fichier",
   "label": "Origine du lead",
-  "coef": -0.6711449559000485,
+  "coef": -0.8345625331350802,
   "mean": null,
   "scale": null
  },
@@ -103,7 +103,7 @@
   "kind": "categorical",
   "level": "Trafic direct",
   "label": "Source d'acquisition",
-  "coef": -0.2805075137909799,
+  "coef": -0.3320575731831733,
   "mean": null,
   "scale": null
  },
@@ -112,7 +112,7 @@
   "kind": "categorical",
   "level": "Google Ads / SEA",
   "label": "Source d'acquisition",
-  "coef": -0.17097248619316968,
+  "coef": -0.17256777273250318,
   "mean": null,
   "scale": null
  },
@@ -121,7 +121,7 @@
   "kind": "categorical",
   "level": "Chat en ligne",
   "label": "Source d'acquisition",
-  "coef": 0.008900384877297418,
+  "coef": 0.0689024824691199,
   "mean": null,
   "scale": null
  },
@@ -130,7 +130,7 @@
   "kind": "categorical",
   "level": "Recherche organique (SEO)",
   "label": "Source d'acquisition",
-  "coef": -0.03178471308378936,
+  "coef": -0.07380372817402464,
   "mean": null,
   "scale": null
  },
@@ -139,7 +139,7 @@
   "kind": "categorical",
   "level": "Autre",
   "label": "Source d'acquisition",
-  "coef": 0.08103432003539951,
+  "coef": 0.08768913085277764,
   "mean": null,
   "scale": null
  },
@@ -148,7 +148,7 @@
   "kind": "categorical",
   "level": "Recommandation",
   "label": "Source d'acquisition",
-  "coef": 0.16059459342407822,
+  "coef": 0.2565443261020279,
   "mean": null,
   "scale": null
  },
@@ -157,7 +157,7 @@
   "kind": "categorical",
   "level": "Sites référents",
   "label": "Source d'acquisition",
-  "coef": -0.3537746506014434,
+  "coef": -0.7158139165985098,
   "mean": null,
   "scale": null
  },
@@ -166,7 +166,7 @@
   "kind": "categorical",
   "level": "Réseaux sociaux",
   "label": "Source d'acquisition",
-  "coef": -0.6936360121925779,
+  "coef": -0.7709553548371796,
   "mean": null,
   "scale": null
  },
@@ -175,7 +175,7 @@
   "kind": "categorical",
   "level": "Non renseigné",
   "label": "Source d'acquisition",
-  "coef": 0.024724792742767836,
+  "coef": 0.17373919894429032,
   "mean": null,
   "scale": null
  },
@@ -184,97 +184,7 @@
   "kind": "categorical",
   "level": "Site partenaire",
   "label": "Source d'acquisition",
-  "coef": 1.880341559152581,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "Devenu lead",
-  "label": "Dernière activité",
-  "coef": -0.6102642166377671,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "E-mail rejeté (bounce)",
-  "label": "Dernière activité",
-  "coef": -0.46149037030043266,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "Lien e-mail cliqué",
-  "label": "Dernière activité",
-  "coef": 0.20295327733244653,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "E-mail ouvert",
-  "label": "Dernière activité",
-  "coef": 0.6634618903331754,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "Formulaire soumis",
-  "label": "Dernière activité",
-  "coef": -0.06927252478828662,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "Conversation chat",
-  "label": "Dernière activité",
-  "coef": -0.8154793300380577,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "Autre",
-  "label": "Dernière activité",
-  "coef": 0.9497483171672146,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "Page visitée",
-  "label": "Dernière activité",
-  "coef": -0.033455230589991045,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "SMS reçu",
-  "label": "Dernière activité",
-  "coef": 1.916247921033315,
-  "mean": null,
-  "scale": null
- },
- {
-  "feature": "last_activity",
-  "kind": "categorical",
-  "level": "Non renseigné",
-  "label": "Dernière activité",
-  "coef": -1.1175294591414449,
+  "coef": 2.116157768516763,
   "mean": null,
   "scale": null
  },
@@ -283,7 +193,7 @@
   "kind": "categorical",
   "level": "Autre",
   "label": "Situation professionnelle",
-  "coef": 0.6583807105230334,
+  "coef": 0.42762456845495417,
   "mean": null,
   "scale": null
  },
@@ -292,7 +202,7 @@
   "kind": "categorical",
   "level": "Étudiant",
   "label": "Situation professionnelle",
-  "coef": -0.42974368350207287,
+  "coef": -0.5428857021968975,
   "mean": null,
   "scale": null
  },
@@ -301,7 +211,7 @@
   "kind": "categorical",
   "level": "Sans emploi",
   "label": "Situation professionnelle",
-  "coef": -0.2924404543337632,
+  "coef": -0.17106854409718458,
   "mean": null,
   "scale": null
  },
@@ -310,7 +220,7 @@
   "kind": "categorical",
   "level": "Non renseigné",
   "label": "Situation professionnelle",
-  "coef": -1.5218102151636161,
+  "coef": -1.4709935401704615,
   "mean": null,
   "scale": null
  },
@@ -319,7 +229,7 @@
   "kind": "categorical",
   "level": "Professionnel en poste",
   "label": "Situation professionnelle",
-  "coef": 2.2105339168465954,
+  "coef": 2.3951577793692005,
   "mean": null,
   "scale": null
  },
@@ -328,7 +238,7 @@
   "kind": "categorical",
   "level": "Finance",
   "label": "Spécialisation visée",
-  "coef": 0.43090410934586243,
+  "coef": 0.3928056148315411,
   "mean": null,
   "scale": null
  },
@@ -337,7 +247,7 @@
   "kind": "categorical",
   "level": "Management",
   "label": "Spécialisation visée",
-  "coef": 0.3092137099173116,
+  "coef": 0.3066838695245509,
   "mean": null,
   "scale": null
  },
@@ -346,7 +256,7 @@
   "kind": "categorical",
   "level": "Marketing & digital",
   "label": "Spécialisation visée",
-  "coef": 0.3183105843315334,
+  "coef": 0.28207380675097105,
   "mean": null,
   "scale": null
  },
@@ -355,7 +265,7 @@
   "kind": "categorical",
   "level": "Autre",
   "label": "Spécialisation visée",
-  "coef": 0.16507196762647672,
+  "coef": 0.13904178882336685,
   "mean": null,
   "scale": null
  },
@@ -364,7 +274,7 @@
   "kind": "categorical",
   "level": "Tech & opérations",
   "label": "Spécialisation visée",
-  "coef": 0.2560934525118511,
+  "coef": 0.2805882859814653,
   "mean": null,
   "scale": null
  },
@@ -373,7 +283,7 @@
   "kind": "categorical",
   "level": "Non renseigné",
   "label": "Spécialisation visée",
-  "coef": -0.8546735493628587,
+  "coef": -0.7633588045523321,
   "mean": null,
   "scale": null
  }

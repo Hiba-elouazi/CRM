@@ -14,9 +14,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from crm_mapping import hot_lead_task, lead_payload, pseudonym, utc_now  # noqa: E402
+from crm_mapping import hot_lead_task, lead_payload, pseudonym, score_fields  # noqa: E402
 from espocrm_client import EspoCRM  # noqa: E402
-from features import CATEGORICAL, FEATURES, VALUE_FR  # noqa: E402
+from features import CATEGORICAL, FEATURES, INFO_ONLY, VALUE_FR  # noqa: E402
 from scoring import LeadScorer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,8 +33,8 @@ def note_text(scored) -> str:
 def cmd_import(crm: EspoCRM, scorer: LeadScorer, limit: int, max_tasks: int) -> None:
     df = pd.read_csv(ROOT / "data" / "processed" / "test_scored.csv")
     df = df.sample(n=min(limit, len(df)), random_state=12)  # échantillon représentatif (tous segments)
-    X = df[FEATURES].copy()
-    for c in CATEGORICAL:
+    X = df[FEATURES + INFO_ONLY].copy()  # last_activity : affichée dans le CRM, ignorée par le modèle
+    for c in CATEGORICAL + INFO_ONLY:
         X[c] = X[c].astype(str)
     scored = scorer.score_frame(X)
     owner = crm.get("User", maxSize=1, **{"where[0][type]": "equals", "where[0][attribute]": "userName",
@@ -46,7 +46,7 @@ def cmd_import(crm: EspoCRM, scorer: LeadScorer, limit: int, max_tasks: int) -> 
         first, last, email = pseudonym(df.loc[idx, "lead_number"])
         if crm.find_lead_by_email(email):
             continue
-        payload = lead_payload(row, s, first, last, email)
+        payload = lead_payload(row, s, first, last, email, consent=False)  # historique importé
         if owner_id:
             payload["assignedUserId"] = owner_id
         lead = crm.create_lead(payload, skip_duplicate_check=True)  # e-mail unique déjà vérifié
@@ -80,10 +80,7 @@ def cmd_rescore(crm: EspoCRM, scorer: LeadScorer) -> None:
             X[c] = X[c].fillna("Non renseigné").map(lambda v: FR_TO_RAW.get(v, v)).astype(str)
         scored = scorer.score_frame(X)
         for lead_id, s in scored.iterrows():
-            crm.update_lead(lead_id, {
-                "cScoreIa": int(s.score), "cSegmentIa": s.band, "cActionRecommandee": s.next_best_action,
-                "cRaisonsScore": "\n".join(f"{'↑' if r['direction'] == '+' else '↓'} {r['text']}" for r in s.reasons),
-                "cDateScore": utc_now()})
+            crm.update_lead(lead_id, score_fields(X.loc[lead_id], s))
             updated += 1
         offset += len(res["list"])
     print(f"{updated} leads re-scorés dans EspoCRM.")
