@@ -55,7 +55,7 @@ P = lambda t, s="p": Paragraph(t, S[s])  # noqa: E731
 
 story = [
     P("Lead scoring prédictif par IA, connecté à EspoCRM", "title"),
-    P("Équipe 12 · Hiba El Ouazi · Nourhane Elhouari · Module Webmarketing et CRM · ENSAH TDIA3 2026/2027 · "
+    P("Hiba El Ouazi · Nourhane Elhouari · Module Webmarketing et CRM · ENSAH TDIA3 2026/2027 · "
       "Pr. Sara Ouald Chaib", "sub"),
     Spacer(1, 6),
     P("Objectif", "h"),
@@ -131,7 +131,7 @@ story += [P("Limites et recommandations", "h"),
 
 doc = SimpleDocTemplate(str(ROOT / "docs" / "fiche_une_page.pdf"), pagesize=A4, leftMargin=1.9 * cm,
                         rightMargin=1.9 * cm, topMargin=1.4 * cm, bottomMargin=1.2 * cm,
-                        title="Fiche projet — Équipe 12 — Lead scoring IA et EspoCRM",
+                        title="Fiche projet — Lead scoring IA et EspoCRM",
                         author="Hiba El Ouazi, Nourhane Elhouari")
 doc.build(story)
 print("docs/fiche_une_page.pdf")

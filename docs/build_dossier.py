@@ -706,7 +706,7 @@ S.append(table([
 
 # ======================================================================== 16. PRÉSENTATION
 S.append(H1("16. La présentation (19 diapositives, 12 minutes)"))
-S.append(P("Fichier : presentation/Equipe12_Lead_scoring_IA.pdf (et presentation.html). Les notes de l'orateur, avec le texte à "
+S.append(P("Fichier : presentation/Lead_scoring_IA_EspoCRM.pdf (et presentation.html). Les notes de l'orateur, avec le texte à "
            "dire et le minutage, sont dans presentation/notes_orateur.md. Régénération : python presentation/build_presentation.py --pdf. "
            "La couverture porte les logos de l'ENSAH et de l'Université Abdelmalek Essaâdi, « Présenté par » et « Encadré par », "
            "comme les présentations des autres groupes. La répartition des tâches n'apparaît pas sur les diapositives : si la "
