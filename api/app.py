@@ -274,7 +274,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Lead scoring IA — Équipe 12", version="2.0", lifespan=lifespan)
+app = FastAPI(title="Lead scoring IA", version="2.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
