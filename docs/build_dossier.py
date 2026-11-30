@@ -705,28 +705,34 @@ S.append(table([
 ], [3.8, 6.2, 7]))
 
 # ======================================================================== 16. PRÉSENTATION
-S.append(H1("16. La présentation (16 diapositives, 12 minutes)"))
+S.append(H1("16. La présentation (19 diapositives, 12 minutes)"))
 S.append(P("Fichier : presentation/Equipe12_Lead_scoring_IA.pdf (et presentation.html). Les notes de l'orateur, avec le texte à "
-           "dire et le minutage, sont dans presentation/notes_orateur.md. Régénération : python presentation/build_presentation.py --pdf."))
+           "dire et le minutage, sont dans presentation/notes_orateur.md. Régénération : python presentation/build_presentation.py --pdf. "
+           "La couverture porte les logos de l'ENSAH et de l'Université Abdelmalek Essaâdi, « Présenté par » et « Encadré par », "
+           "comme les présentations des autres groupes. La répartition des tâches n'apparaît pas sur les diapositives : si la "
+           "professeure la demande, y répondre à l'oral (section 20)."))
 S.append(table([
-    ["#", "Diapositive", "Partie (durée)", "Message clé", "Qui (proposé)"],
-    ["1", "Appeler d'abord ceux qui vont s'inscrire", "Ouverture (15 s)", "La question : qui rappeler en premier ?", "Hiba"],
-    ["2", "Les commerciaux rappellent dans l'ordre d'arrivée", "Sujet (1 min)", "38,5 % de conversion, capacité limitée", "Hiba"],
-    ["3", "Objectif : un score de 0 à 100", "Sujet (1 min)", "3 objectifs chiffrés atteints, lien avec le cours", "Hiba"],
-    ["4", "Des données réelles : 9 240 leads", "Méthode (45 s)", "Source, cible, découpage, 10 variables", "Hiba"],
-    ["5", "Deux fuites de données", "Méthode (45 s)", "0,976 et 0,888 trompeurs ; 0,861 honnête", "Hiba"],
-    ["6", "Architecture", "Méthode (45 s)", "Formulaire → API → modèle → EspoCRM ; webhook signé", "Nourhane"],
-    ["7", "Les outils, pourquoi EspoCRM", "Méthode (30 s)", "Gratuit, API REST, webhooks ; limites vérifiées", "Nourhane"],
-    ["8", "Répartition des rôles", "Méthode (15 s)", "Qui a fait quoi", "Nourhane"],
-    ["9", "Du formulaire au CRM en une seconde", "Démo (4 min)", "Démonstration en direct", "Nourhane (Hiba commente)"],
-    ["10", "Dans EspoCRM : triés par score", "Démo", "Ce que voient les commerciaux", "Nourhane"],
-    ["11", "LightGBM classe bien mieux qu'une règle", "Résultats (40 s)", "Comparaison des méthodes", "Hiba"],
-    ["12", "Les leads Chaud s'inscrivent à 80,4 %", "Résultats (40 s)", "Segments et actions", "Hiba"],
-    ["13", "Même équipe, même effort : +70 %", "Résultats (40 s)", "Impact métier, lecture critique", "Hiba"],
-    ["14", "Limites", "Limites (30 s)", "Données, biais, droit, coût", "Nourhane"],
-    ["15", "3 recommandations", "Recommandations (30 s)", "Tracking, règle de rappel, WhatsApp", "Nourhane"],
-    ["16", "Merci, vos questions", "Conclusion (15 s)", "Résumé et liens", "Les deux"],
-], [0.7, 5.2, 2.8, 5.6, 2.7]))
+    ["#", "Diapositive", "Partie (durée)", "Message clé"],
+    ["1", "Appeler d'abord ceux qui vont s'inscrire", "Ouverture (15 s)", "La question : qui rappeler en premier ?"],
+    ["2", "Plan", "Ouverture (10 s)", "Problème, solution, démo, résultats, recommandations"],
+    ["3", "Les commerciaux rappellent dans l'ordre d'arrivée", "Sujet (1 min)", "38,5 % de conversion, capacité limitée"],
+    ["4", "Objectif : un score de 0 à 100", "Sujet (1 min)", "3 objectifs chiffrés atteints, lien avec le cours"],
+    ["5", "Des données réelles : 9 240 leads", "Méthode (40 s)", "Source, cible, découpage, 10 variables"],
+    ["6", "Deux fuites de données", "Méthode (45 s)", "0,976 et 0,888 trompeurs ; 0,861 honnête"],
+    ["7", "Architecture", "Méthode (40 s)", "Formulaire → API → modèle → EspoCRM ; webhook signé"],
+    ["8", "Le site vitrine (capture)", "Méthode (20 s)", "SEO, tracking, consentement, score caché"],
+    ["9", "Les outils, pourquoi EspoCRM", "Méthode (25 s)", "Gratuit, API REST, webhooks ; limites vérifiées"],
+    ["10", "Du formulaire au CRM en une seconde (capture)", "Démo (3 min)", "Démonstration en direct"],
+    ["11", "Dans EspoCRM : triés par score (captures)", "Démo", "Ce que voient les commerciaux"],
+    ["12", "Un prototype robuste, sécurisé et testé", "Démo (30 s)", "File d'attente, webhook signé, 18 tests"],
+    ["13", "LightGBM classe bien mieux qu'une règle", "Résultats (35 s)", "Comparaison des méthodes"],
+    ["14", "Les leads Chaud s'inscrivent à 80,4 %", "Résultats (35 s)", "Segments et actions"],
+    ["15", "Même équipe, même effort : +70 %", "Résultats (30 s)", "Impact métier, lecture critique"],
+    ["16", "Le tableau de bord (capture)", "Résultats (20 s)", "KPI, lecture critique, simulateur"],
+    ["17", "Limites", "Limites (30 s)", "Données, biais, droit, coût"],
+    ["18", "3 recommandations", "Recommandations (30 s)", "Tracking, règle de rappel, WhatsApp"],
+    ["19", "Merci, vos questions", "Conclusion (15 s)", "Résumé et liens"],
+], [0.8, 6.6, 3.4, 6.2]))
 
 # ======================================================================== 17. DÉMO
 S.append(H1("17. Le scénario de démonstration (4 minutes)"))
@@ -811,11 +817,11 @@ S.append(table([
      "Cadrage initial du projet ; revue complète ; deuxième fuite (Last Activity) ; EspoCRM sous Docker et ses deux bugs ; "
      "webhook signé ; site vitrine, tracking et consentement ; sécurité de l'API et file d'attente ; 18 tests ; mise à jour "
      "des supports, fiche d'une page, guide de démo"],
-    ["Présente", "Sujet, données, fuite, résultats (diapos 1 à 5, 11 à 13)", "Architecture, outils, rôles, démo, limites, recommandations (diapos 6 à 10, 14, 15)"],
+    ["Présente (proposition)", "Sujet, données, fuite, résultats (diapos 1 à 6, 13 à 16)", "Architecture, site, outils, démo, robustesse, limites, recommandations (diapos 7 à 12, 17, 18)"],
     ["Doit aussi maîtriser", "Le webhook et sa signature, la file d'attente, le site et le tracking, la démo complète",
      "L'AUC, la validation croisée, la contrainte monotone, TreeSHAP, les deux fuites, la courbe de gains"],
 ], [3, 7, 7]))
-S.append(P("La diapo 8 est déjà à jour avec cette répartition. Avant le passage, faites une séance de questions croisées : "
+S.append(P("Cette répartition n'est pas sur les diapositives, à votre demande ; préparez une réponse orale de 20 secondes. Avant le passage, faites une séance de questions croisées : "
            "chacune interroge l'autre sur sa partie, avec les questions de la section suivante."))
 
 # ======================================================================== 21. QUESTIONS
