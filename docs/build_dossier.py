@@ -705,34 +705,23 @@ S.append(table([
 ], [3.8, 6.2, 7]))
 
 # ======================================================================== 16. PRÉSENTATION
-S.append(H1("16. La présentation (19 diapositives, 12 minutes)"))
-S.append(P("Fichier : presentation/Lead_scoring_IA_EspoCRM.pdf (et presentation.html). Les notes de l'orateur, avec le texte à "
-           "dire et le minutage, sont dans presentation/notes_orateur.md. Régénération : python presentation/build_presentation.py --pdf. "
-           "La couverture porte les logos de l'ENSAH et de l'Université Abdelmalek Essaâdi, « Présenté par » et « Encadré par », "
-           "comme les présentations des autres groupes. La répartition des tâches n'apparaît pas sur les diapositives : si la "
-           "professeure la demande, y répondre à l'oral (section 20)."))
-S.append(table([
-    ["#", "Diapositive", "Partie (durée)", "Message clé"],
-    ["1", "Appeler d'abord ceux qui vont s'inscrire", "Ouverture (15 s)", "La question : qui rappeler en premier ?"],
-    ["2", "Plan", "Ouverture (10 s)", "Problème, solution, démo, résultats, recommandations"],
-    ["3", "Les commerciaux rappellent dans l'ordre d'arrivée", "Sujet (1 min)", "38,5 % de conversion, capacité limitée"],
-    ["4", "Objectif : un score de 0 à 100", "Sujet (1 min)", "3 objectifs chiffrés atteints, lien avec le cours"],
-    ["5", "Des données réelles : 9 240 leads", "Méthode (40 s)", "Source, cible, découpage, 10 variables"],
-    ["6", "Deux fuites de données", "Méthode (45 s)", "0,976 et 0,888 trompeurs ; 0,861 honnête"],
-    ["7", "Architecture", "Méthode (40 s)", "Formulaire → API → modèle → EspoCRM ; webhook signé"],
-    ["8", "Le site vitrine (capture)", "Méthode (20 s)", "SEO, tracking, consentement, score caché"],
-    ["9", "Les outils, pourquoi EspoCRM", "Méthode (25 s)", "Gratuit, API REST, webhooks ; limites vérifiées"],
-    ["10", "Du formulaire au CRM en une seconde (capture)", "Démo (3 min)", "Démonstration en direct"],
-    ["11", "Dans EspoCRM : triés par score (captures)", "Démo", "Ce que voient les commerciaux"],
-    ["12", "Un prototype robuste, sécurisé et testé", "Démo (30 s)", "File d'attente, webhook signé, 18 tests"],
-    ["13", "LightGBM classe bien mieux qu'une règle", "Résultats (35 s)", "Comparaison des méthodes"],
-    ["14", "Les leads Chaud s'inscrivent à 80,4 %", "Résultats (35 s)", "Segments et actions"],
-    ["15", "Même équipe, même effort : +70 %", "Résultats (30 s)", "Impact métier, lecture critique"],
-    ["16", "Le tableau de bord (capture)", "Résultats (20 s)", "KPI, lecture critique, simulateur"],
-    ["17", "Limites", "Limites (30 s)", "Données, biais, droit, coût"],
-    ["18", "3 recommandations", "Recommandations (30 s)", "Tracking, règle de rappel, WhatsApp"],
-    ["19", "Merci, vos questions", "Conclusion (15 s)", "Résumé et liens"],
-], [0.8, 6.6, 3.4, 6.2]))
+S.append(H1("16. La présentation (29 diapositives, 20 minutes)"))
+S.append(P("Fichier : presentation/Lead_scoring_IA_EspoCRM.pdf (et presentation.html). <b>20 minutes : Hiba présente les diapositives "
+           "1 à 16 (contexte, données, modèle, résultats, ≈ 10 min), Nourhane les diapositives 17 à 29 (intégration EspoCRM, démonstration, "
+           "robustesse, limites, conclusion, ≈ 10 min).</b> La répartition n'apparaît pas sur les diapositives, seulement dans les notes de "
+           "l'orateur (presentation/notes_orateur.md), avec le texte à dire. Les diapositives sont conçues pour être lues seules : la "
+           "professeure les utilisera pour préparer un quiz, d'où les définitions (lead scoring, CRM, AUC, fuite, TreeSHAP, webhook, UTM, "
+           "nurturing), le pipeline étape par étape et la diapositive « À retenir »."))
+import re as _re
+_deck = json.loads((ROOT / "presentation" / "deck.json").read_text())
+_rows = [["#", "Diapositive", "Orateur · durée"]]
+for _i, _sid in enumerate(_deck["order"], 1):
+    _src = (ROOT / "presentation" / "slides" / f"{_sid}.html").read_text()
+    _t = _re.search(r"<h[12][^>]*>(.*?)</h[12]>", _src, _re.S)
+    _t = _re.sub(r"<[^>]+>", "", _t.group(1)).replace("&#160;", " ") if _t else _sid
+    _w = _re.search(r"<aside>\[([^\]]*)\]", _src)
+    _rows.append([str(_i), _t, _w.group(1) if _w else ""])
+S.append(table(_rows, [0.9, 11.6, 4.5]))
 
 # ======================================================================== 17. DÉMO
 S.append(H1("17. Le scénario de démonstration (4 minutes)"))
@@ -817,11 +806,11 @@ S.append(table([
      "Cadrage initial du projet ; revue complète ; deuxième fuite (Last Activity) ; EspoCRM sous Docker et ses deux bugs ; "
      "webhook signé ; site vitrine, tracking et consentement ; sécurité de l'API et file d'attente ; 18 tests ; mise à jour "
      "des supports, fiche d'une page, guide de démo"],
-    ["Présente (proposition)", "Sujet, données, fuite, résultats (diapos 1 à 6, 13 à 16)", "Architecture, site, outils, démo, robustesse, limites, recommandations (diapos 7 à 12, 17, 18)"],
+    ["Présente (10 min chacune)", "Contexte, données, modèle, résultats (diapos 1 à 16)", "Intégration EspoCRM, démo, robustesse, limites, conclusion (diapos 17 à 29)"],
     ["Doit aussi maîtriser", "Le webhook et sa signature, la file d'attente, le site et le tracking, la démo complète",
      "L'AUC, la validation croisée, la contrainte monotone, TreeSHAP, les deux fuites, la courbe de gains"],
 ], [3, 7, 7]))
-S.append(P("Cette répartition n'est pas sur les diapositives, à votre demande ; préparez une réponse orale de 20 secondes. Avant le passage, faites une séance de questions croisées : "
+S.append(P("Cette répartition n'est pas sur les diapositives, à votre demande. À l'oral : Hiba présente les diapos 1 à 16, Nourhane les diapos 17 à 29. Avant le passage, faites une séance de questions croisées : "
            "chacune interroge l'autre sur sa partie, avec les questions de la section suivante."))
 
 # ======================================================================== 21. QUESTIONS
