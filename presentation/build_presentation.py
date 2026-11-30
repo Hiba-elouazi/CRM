@@ -6,7 +6,7 @@
 Entrées : presentation/deck.json (ordre des diapositives) et presentation/slides/<id>.html
 (une <section> 1920×1080 par fichier, styles en ligne, notes de l'orateur dans <aside>).
 Sorties : presentation/presentation.html, presentation/notes_orateur.md,
-          presentation/Equipe12_Lead_scoring_IA.pdf
+          presentation/Lead_scoring_IA_EspoCRM.pdf
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PDF_NAME = "Equipe12_Lead_scoring_IA.pdf"
+PDF_NAME = "Lead_scoring_IA_EspoCRM.pdf"
 
 # Les captures d'écran sont stockées dans l'artifact Claude sous /_blob/<id> ; ici, fichiers locaux.
 IMAGES = {

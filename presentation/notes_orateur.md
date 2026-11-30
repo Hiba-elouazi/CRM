@@ -1,11 +1,11 @@
-# Lead scoring IA — Équipe 12 — notes de l'orateur
+# Lead scoring IA connecté à EspoCRM — notes de l'orateur
 Durée cible : 12 min (2 sujet · 3 méthode · 4 démo · 2 résultats · 1 limites), puis 5 min de questions.
 
 ## Ouverture
 
 ### 1. Appeler d’abord ceux qui vont s’inscrire
 
-Ouverture (15 s). « Bonjour, nous sommes l’équipe 12. Notre question est simple : quand une école reçoit des centaines de demandes d’information, qui faut-il rappeler en premier ? Nous avons construit un modèle d’IA qui donne un score de 0 à 100 à chaque prospect, et qui l’écrit directement dans le CRM EspoCRM. »
+Ouverture (15 s). « Bonjour, nous sommes Hiba El Ouazi et Nourhane Elhouari. Notre question est simple : quand une école reçoit des centaines de demandes d’information, qui faut-il rappeler en premier ? Nous avons construit un modèle d’IA qui donne un score de 0 à 100 à chaque prospect, et qui l’écrit directement dans le CRM EspoCRM. »
 
 ### 2. Un problème, une solution, des preuves
 
@@ -41,7 +41,7 @@ Le site (20 s). Le point d’entrée est le site d’une école fictive. Il est 
 
 ### 9. Les outils, et pourquoi EspoCRM
 
-Les outils (25 s). Le module recommande EspoCRM pour notre équipe, et il est bien adapté : il est gratuit et open source en auto-hébergement, sans limite d’utilisateurs. Nous avons vérifié l’offre actuelle sur le site officiel le 2 novembre : le cloud commence à 15 dollars par utilisateur et par mois avec 3 utilisateurs minimum, et les rapports avancés sont dans une extension payante, l’Advanced Pack, d’où notre tableau de bord séparé. Ce qui compte pour nous, c’est son API REST : un utilisateur de type API avec sa clé, des champs personnalisés créés par l’API et des webhooks natifs. Tout le reste est open source : Python, scikit-learn, LightGBM, FastAPI, Docker.
+Les outils (25 s). Le module recommande EspoCRM pour notre sujet, et il est bien adapté : il est gratuit et open source en auto-hébergement, sans limite d’utilisateurs. Nous avons vérifié l’offre actuelle sur le site officiel le 2 novembre : le cloud commence à 15 dollars par utilisateur et par mois avec 3 utilisateurs minimum, et les rapports avancés sont dans une extension payante, l’Advanced Pack, d’où notre tableau de bord séparé. Ce qui compte pour nous, c’est son API REST : un utilisateur de type API avec sa clé, des champs personnalisés créés par l’API et des webhooks natifs. Tout le reste est open source : Python, scikit-learn, LightGBM, FastAPI, Docker.
 
 ## Démonstration en direct (4 min)
 

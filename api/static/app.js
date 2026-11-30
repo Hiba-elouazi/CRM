@@ -31,7 +31,7 @@
     p.className = 'demo-panel';
     p.setAttribute('aria-label', 'Vue commerciale (démo)');
     p.innerHTML = `
-      <div class="demo-head"><div><b>Vue commerciale</b><small>Démo équipe 12 · invisible pour un vrai visiteur</small></div>
+      <div class="demo-head"><div><b>Vue commerciale</b><small>Démo · invisible pour un vrai visiteur</small></div>
         <button type="button" id="demo-close" aria-label="Fermer le panneau">Fermer</button></div>
       <div class="demo-body">
         <h3>Comportement mesuré par le tracking</h3>
