@@ -13,7 +13,7 @@
 | Support | Fichier |
 |---|---|
 | **Fiche d'une page** (objectif, outils, résultats, liens) | [`docs/fiche_une_page.pdf`](docs/fiche_une_page.pdf) |
-| **Diapositives (19)** | [`presentation/Lead_scoring_IA_EspoCRM.pdf`](presentation/Lead_scoring_IA_EspoCRM.pdf) |
+| **Diapositives (29, 20 min)** | [`presentation/Lead_scoring_IA_EspoCRM.pdf`](presentation/Lead_scoring_IA_EspoCRM.pdf) |
 | Notes de l'orateur (quoi dire, minutage) | [`presentation/notes_orateur.md`](presentation/notes_orateur.md) |
 | **Notebook exécuté** | [`notebooks/01_lead_scoring.ipynb`](notebooks/01_lead_scoring.ipynb) |
 | **Tableau de bord interactif** (hors ligne, un seul fichier) | [`dashboard/tableau_de_bord.html`](dashboard/tableau_de_bord.html) |

@@ -1,6 +1,6 @@
 <section id="robustesse" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-direction:column;gap:16px">
-<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">3 · Démonstration</p>
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">4 · Intégration et démonstration</p>
 <h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Un prototype robuste, sécurisé et testé</h2>
 </div>
 <div style="display:flex;flex-direction:row;gap:56px">
@@ -17,6 +17,6 @@
 <p style="font-size:25px;line-height:1.5;color:#DCE2EE">✓ 300 leads importés, 15 tâches créées<br>✓ Formulaire → fiche scorée en moins d’1 s<br>✓ Lead saisi à la main scoré en ≈ 40 s<br>✓ Panne d’EspoCRM puis reprise : lead créé</p>
 </div>
 </div>
-<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Tests : tests/test_api.py · Guide : docs/GUIDE_DEMO.md</p><p style="font-size:24px;color:#6B7280">12 / 19</p></div>
-<aside>Robustesse (30 s). Un prototype doit tenir en conditions réelles. Si EspoCRM tombe en panne, le lead est mis en file d’attente et envoyé automatiquement au retour : aucun prospect n’est perdu. Le webhook est protégé par un jeton et par la signature HMAC qu’EspoCRM calcule à chaque envoi. Le formulaire est protégé contre les robots, et une fiche existante n’est jamais écrasée. Tout cela est vérifié par 18 tests automatiques, et nous avons testé la chaîne complète avec Docker, y compris une panne d’EspoCRM.</aside>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Tests : tests/test_api.py · Guide : docs/GUIDE_DEMO.md</p><p style="font-size:24px;color:#6B7280">23 / 29</p></div>
+<aside>[Nourhane · 45 s] Robustesse. Un prototype doit tenir en conditions réelles. Si EspoCRM tombe en panne, le lead est mis en file d’attente et envoyé automatiquement au retour : aucun prospect n’est perdu. Le webhook est protégé par un jeton et par la signature HMAC qu’EspoCRM calcule à chaque envoi. Le formulaire est protégé contre les robots, et une fiche existante n’est jamais écrasée. Tout cela est vérifié par 18 tests automatiques, et nous avons testé la chaîne complète avec Docker, y compris une panne d’EspoCRM.</aside>
 </section>

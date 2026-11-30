@@ -120,7 +120,7 @@ def main() -> None:
     a = ap.parse_args()
     deck = json.loads((HERE / "deck.json").read_text())
     slides, notes = [], [f"# {deck['title']} — notes de l'orateur\n",
-                         "Durée cible : 12 min (2 sujet · 3 méthode · 4 démo · 2 résultats · 1 limites), puis 5 min de questions.\n"]
+                         "Durée : 20 min. Hiba ≈ 10 min (diapos 1 à 16 : contexte, données, modèle, résultats) ; Nourhane ≈ 10 min (diapos 17 à 29 : intégration, démo, limites, conclusion). Le nom et la durée de chaque diapo sont entre crochets.\n"]
     starts = {v["start"]: v["description"] for v in deck["sections"].values()}
     for n, sid in enumerate(deck["order"], 1):
         src = (HERE / "slides" / f"{sid}.html").read_text()
