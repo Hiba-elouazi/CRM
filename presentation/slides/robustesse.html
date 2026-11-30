@@ -1,0 +1,22 @@
+<section id="robustesse" data-transition="fade" style="background:#F6F4EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B8441A;font-weight:600">3 · Démonstration</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1px;color:#14213D">Un prototype robuste, sécurisé et testé</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:56px">
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:4px;border-left:4px solid #1F5FAE;padding:2px 0 2px 24px"><h3 style="font-size:30px;font-weight:600">EspoCRM en panne ?</h3><p style="font-size:25px;line-height:1.35;color:#4A5568">Le lead attend dans une file et part tout seul au retour : aucun prospect perdu.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-left:4px solid #1F5FAE;padding:2px 0 2px 24px"><h3 style="font-size:30px;font-weight:600">Webhook signé</h3><p style="font-size:25px;line-height:1.35;color:#4A5568">Jeton secret + signature HMAC-SHA256 d’EspoCRM vérifiée à chaque envoi.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-left:4px solid #1F5FAE;padding:2px 0 2px 24px"><h3 style="font-size:30px;font-weight:600">Formulaire protégé</h3><p style="font-size:25px;line-height:1.35;color:#4A5568">Anti-robots, limite de débit, validation ; une fiche existante n’est jamais écrasée.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-left:4px solid #1F5FAE;padding:2px 0 2px 24px"><h3 style="font-size:30px;font-weight:600">Aucun secret dans le code</h3><p style="font-size:25px;line-height:1.35;color:#4A5568">Clés dans .env ; utilisateur API sans droit de suppression.</p></div>
+</div>
+<div style="width:820px;display:flex;flex-direction:column;gap:18px;background:#14213D;border-radius:20px;padding:40px 44px">
+<p style="font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#F2A07B;font-weight:600">Tests automatiques</p>
+<p style="font-family:'Courier New', monospace;font-size:28px;line-height:1.5;color:#B8C2D6">$ pytest -q<br>..................<br><span style="color:#7BD3A8">18 passed</span> in 3 s</p>
+<p style="font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#F2A07B;font-weight:600;margin-top:12px">Test de bout en bout (Docker)</p>
+<p style="font-size:25px;line-height:1.5;color:#DCE2EE">✓ 300 leads importés, 15 tâches créées<br>✓ Formulaire → fiche scorée en moins d’1 s<br>✓ Lead saisi à la main scoré en ≈ 40 s<br>✓ Panne d’EspoCRM puis reprise : lead créé</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between"><p style="font-size:24px;color:#6B7280">Tests : tests/test_api.py · Guide : docs/GUIDE_DEMO.md</p><p style="font-size:24px;color:#6B7280">12 / 19</p></div>
+<aside>Robustesse (30 s). Un prototype doit tenir en conditions réelles. Si EspoCRM tombe en panne, le lead est mis en file d’attente et envoyé automatiquement au retour : aucun prospect n’est perdu. Le webhook est protégé par un jeton et par la signature HMAC qu’EspoCRM calcule à chaque envoi. Le formulaire est protégé contre les robots, et une fiche existante n’est jamais écrasée. Tout cela est vérifié par 18 tests automatiques, et nous avons testé la chaîne complète avec Docker, y compris une panne d’EspoCRM.</aside>
+</section>
