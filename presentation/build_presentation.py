@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PDF_NAME = "Lead_scoring_IA_EspoCRM.pdf"
 
-# Les captures d'écran sont stockées dans l'artifact Claude sous /_blob/<id> ; ici, fichiers locaux.
+# Les captures d'écran référencées /_blob/<id> dans les sources sont remplacées par les fichiers locaux.
 IMAGES = {
     "/_blob/9ab88f5128cfb506ebe506f8a95c1671": "assets/images/demo_form_result.png",
     "/_blob/5e58ee4a0085d4cc2e147572b639a589": "assets/images/espocrm_lead_list.png",

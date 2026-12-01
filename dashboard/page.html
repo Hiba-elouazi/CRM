@@ -1,8 +1,8 @@
 <meta name="dash-one-writer">
 <style>
   #dash-root { --dash-gutter: clamp(16px, 3vw, 40px); }
-  .ls { max-width: 1240px; margin-inline: auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
-  .ls h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin: 0 0 var(--cds-gap-sm); letter-spacing: -0.01em; }
+  .ls { max-width: 1240px; margin-inline: auto; font-family: var(--font-sans); color: var(--color-fg); }
+  .ls h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin: 0 0 var(--cds-gap-sm); letter-spacing: -0.01em; }
   .ls .kicker { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 var(--cds-gap-xs); }
   .ls .lede { font-size: var(--cds-font-size-heading); color: var(--color-fg-muted); max-width: 60rem; margin: 0 0 var(--cds-gap-lg); line-height: 1.45; }
   .ls .lede b, .ls .note b, .ls .callout b { color: var(--color-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -11,7 +11,7 @@
   .ls .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: var(--cds-gap-md); }
   .ls .tile, .ls .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
   .ls .tile .label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-  .ls .tile .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 44px); line-height: 1.05; margin: var(--cds-gap-xs) 0; font-variant-numeric: tabular-nums; }
+  .ls .tile .big { font-family: var(--font-serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 44px); line-height: 1.05; margin: var(--cds-gap-xs) 0; font-variant-numeric: tabular-nums; }
   .ls .tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .ls .tile .sub b { color: var(--color-fg); font-weight: 600; }
   .ls .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--cds-gap-md); }
@@ -19,7 +19,7 @@
   .ls .card .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
   .ls .chart { position: relative; min-height: 280px; }
   .ls .chart.short { min-height: 230px; }
-  .ls .chart svg text { font-family: var(--font-anthropic-sans); }
+  .ls .chart svg text { font-family: var(--font-sans); }
   .ls .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
   .ls .tip .t { color: var(--cds-text-secondary); }
   .ls .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
@@ -41,7 +41,7 @@
   .ls .checks { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
   .ls .sim-out { min-height: 330px; }
   .ls .sim-head { display: flex; align-items: center; gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
-  .ls .sim-score { font-family: var(--font-anthropic-serif); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ls .sim-score { font-family: var(--font-serif); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
   .ls .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: 600; border: 1px solid currentColor; }
   .ls .contrib { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: 4px var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); }
   .ls .contrib .bar { height: 8px; position: relative; background: var(--cds-chart-grid); border-radius: 4px; }

@@ -3,7 +3,7 @@
   python src/train.py                  # produit docs/dashboard_data.json
   python dashboard/build_dashboard.py  # -> dashboard/data/*.json + dashboard/tableau_de_bord.html
 
-page.html est la page du tableau de bord publié sur claude.ai ; elle utilise une petite API `dash`
+page.html est la page source du tableau de bord ; elle utilise une petite API `dash`
 (données, dessins, couleurs) et des variables CSS du thème. Ce script fournit une version locale de
 cette API, embarque les données, d3 et la police, et assemble le tout.
 """
@@ -65,8 +65,8 @@ def build_datasets() -> dict[str, list[dict]]:
 THEME = """
 :root {
   color-scheme: light;
-  --font-anthropic-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-anthropic-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
   --color-fg: #1f1e1c; --color-fg-muted: #6b6a66; --color-bg: #faf9f7; --color-panel: #ffffff;
   --color-border-line: #e6e4df; --color-ok: #1a7f4e; --color-bad: #c2412d; --color-warn: #a86b00;
   --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 40px;
@@ -84,9 +84,9 @@ THEME = """
   --cds-chart-grid: #333331; --cds-chart-axis: #57564f; --cds-chart-reference: #8f8e88; --cds-chart-muted: #5c5b55;
   --cds-chart-status-critical: #ef7a50; --cds-surface-popover: #2b2b29; --cds-border: #44443f; --cds-text-secondary: #a8a7a1;
 } }
-html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); }
 #dash-root { padding: 32px var(--dash-gutter, 24px) 48px; }
-.dash-banner { font: 12px/1.4 var(--font-anthropic-sans); color: var(--color-fg-muted); text-align: center; padding: 10px 16px;
+.dash-banner { font: 12px/1.4 var(--font-sans); color: var(--color-fg-muted); text-align: center; padding: 10px 16px;
   border-bottom: 1px solid var(--color-border-line); }
 """
 
