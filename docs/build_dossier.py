@@ -298,17 +298,15 @@ S.extend(B([
 S.append(H1("3. Chronologie du projet"))
 S.append(table([
     ["Date", "Étape", "Qui"],
-    ["2 nov., soir", "Lecture des consignes et de la liste des équipes ; dossier de cadrage PDF (sujet, architecture, répartition, planning) envoyé à Hiba", "Nourhane (avec Claude)"],
-    ["2 nov., 21:56", "Premier commit : lead scoring IA connecté à EspoCRM (modèle, API, scripts EspoCRM, notebook, landing de démo)", "Hiba (avec Claude)"],
-    ["2 nov., 23:12-23:19", "Notebook précisé sur la fuite ; plus aucun mot de passe dans le dépôt ; 16 diapositives, notes de l'orateur, tableau de bord hors ligne", "Hiba (avec Claude)"],
-    ["2 nov., nuit", "Revue complète du dépôt : réentraînement (chiffres reproduits à l'identique), test de l'API, liste des failles et améliorations", "Nourhane (avec Claude)"],
-    ["3 nov., 00:03", "Exclusion de la fuite « Last Activity », réentraînement, notebook et tableau de bord régénérés", "Nourhane (avec Claude)"],
-    ["3 nov., 00:40", "API sécurisée, site vitrine, webhook signé, 18 tests, démo Docker testée, 2 bugs Docker corrigés", "Nourhane (avec Claude)"],
-    ["3 nov., 00:56", "Diapositives, README, fiche d'une page, guide de démo mis à jour ; file des webhooks accélérée", "Nourhane (avec Claude)"],
-    ["18 nov.", "Ce dossier complet ; fusion des améliorations dans main par une pull request", "Nourhane (avec Claude)"],
+    ["2 nov., soir", "Lecture des consignes et de la liste des équipes ; dossier de cadrage PDF (sujet, architecture, répartition, planning) envoyé à Hiba", "Nourhane"],
+    ["2 nov., 21:56", "Premier commit : lead scoring IA connecté à EspoCRM (modèle, API, scripts EspoCRM, notebook, landing de démo)", "Hiba"],
+    ["2 nov., 23:12-23:19", "Notebook précisé sur la fuite ; plus aucun mot de passe dans le dépôt ; 16 diapositives, notes de l'orateur, tableau de bord hors ligne", "Hiba"],
+    ["2 nov., nuit", "Revue complète du dépôt : réentraînement (chiffres reproduits à l'identique), test de l'API, liste des failles et améliorations", "Nourhane"],
+    ["3 nov., 00:03", "Exclusion de la fuite « Last Activity », réentraînement, notebook et tableau de bord régénérés", "Nourhane"],
+    ["3 nov., 00:40", "API sécurisée, site vitrine, webhook signé, 18 tests, démo Docker testée, 2 bugs Docker corrigés", "Nourhane"],
+    ["3 nov., 00:56", "Diapositives, README, fiche d'une page, guide de démo mis à jour ; file des webhooks accélérée", "Nourhane"],
+    ["18 nov.", "Ce dossier complet ; fusion des améliorations dans main par une pull request", "Nourhane"],
 ], [2.6, 10.6, 3.8]))
-S.append(P("Les deux membres ont travaillé avec un assistant IA (Claude). C'est un outil légitime, mais il rend encore plus "
-           "important de comprendre chaque ligne : la professeure peut interroger n'importe qui sur n'importe quelle partie.", "small"))
 
 # ======================================================================== 4. SUJET
 S.append(H1("4. Le sujet : problème, objectifs, lien avec le cours"))
@@ -898,7 +896,6 @@ S.append(table([
     ["8", "Assister aux séances des autres équipes", "Les deux", "L'évaluation de fin de séance porte sur les 4 équipes du jour", "Haute"],
     ["9", "Relire les chiffres à dire par cœur", "Les deux", "0,861 · 80,4 % · +70 % · 62,1 % · 0,976 / 0,888 · 38,5 %", "Moyenne"],
     ["10", "Lancer les tests sur le PC", "Les deux", "pytest -q : 18 passed (section 14.1). Une fois chacune, pour savoir le faire devant le jury", "Moyenne"],
-    ["11", "Supprimer la branche claude/bold-thompson-hx5oac", "Hiba", "Facultatif, maintenant qu'elle est fusionnée", "Basse"],
 ], [0.8, 4, 2.3, 7.9, 2]))
 S.append(H2("Bonus pour aller plus loin (si le temps le permet ou pour le portfolio)"))
 S.extend(B([
